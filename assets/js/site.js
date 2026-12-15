@@ -241,18 +241,20 @@
 
     if (calme() || !('IntersectionObserver' in window)) { termine(false); return; }
     boite.setAttribute('data-phase', 'attente');
-    // départ quand on voit vraiment le panneau : la moitié, ou son haut remonté
-    // dans l'écran s'il est plus grand que lui (téléphone)
-    var seuils = []; for (var s = 0; s <= 20; s++) seuils.push(s / 20);
+    // départ quand on voit vraiment la chaîne : en ligne (ordinateur), dès que les anneaux
+    // et les noms sont à l'écran ; en colonne (téléphone), quand son haut a remonté au-dessus du milieu
+    var chaine = $('.chaine', boite);
+    var seuils = []; for (var s = 0; s <= 40; s++) seuils.push(s / 40);
     var premier = new IntersectionObserver(function (entrees) {
       var e = entrees[entrees.length - 1];
       if (!e.isIntersecting) return;
-      if (e.intersectionRatio < 0.5 && e.boundingClientRect.top > innerHeight * 0.4) return;
+      var visible = e.intersectionRect.height, enLigne = innerWidth >= 860;
+      if (enLigne ? visible < Math.min(130, e.boundingClientRect.height) : e.boundingClientRect.top > innerHeight * 0.55) return;
       premier.disconnect();
       // on laisse le haut de page finir d'arriver avant de lancer l'examen
       setTimeout(joue, Math.max(0, 1500 - performance.now()));
     }, { threshold: seuils });
-    premier.observe(boite);
+    premier.observe(chaine);
   }
 
   /* ---------- onglets ---------- */
