@@ -152,9 +152,10 @@
     var N = etapes.length;                // 7 crans : questions, 5 maillons, verdict
     var W = 1 / (N + 0.5);                // un demi-cran de plus : le verdict reste à l'écran avant que le moniteur ne reparte
 
-    // table x → y du tracé, pour poser la tête exactement sur la ligne
-    var table = [], longueur = route.getTotalLength();
-    for (var i = 0; i <= 600; i++) { var pt = route.getPointAtLength(longueur * i / 600); table.push([pt.x, pt.y]); }
+    // le tracé est une ligne brisée : on lit ses sommets une fois, puis la tête se pose
+    // exactement sur la ligne par interpolation (dix fois moins coûteux que de l'échantillonner)
+    var nombres = route.getAttribute('d').match(/-?[\d.]+/g).map(Number), table = [];
+    for (var i = 0; i + 1 < nombres.length; i += 2) table.push([nombres[i], nombres[i + 1]]);
     function yA(x) {
       for (var k = 1; k < table.length; k++) {
         if (table[k][0] >= x) {
