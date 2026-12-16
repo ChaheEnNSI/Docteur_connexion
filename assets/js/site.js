@@ -181,8 +181,19 @@
       return c;
     }
 
-    section.classList.add('anime', 'allume');
-    var cible = 0, vu = 0, cran = -1, prec = 0, encours = false;
+    section.classList.add('anime');
+    var cible = 0, vu = 0, cran = -1, prec = 0, encours = false, largeur = trace.clientWidth;
+    var faits = $('.repli-faits', scene);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { largeur = trace.clientWidth; rendu(); }).observe(trace);
+
+    // le moniteur s'allume quand on le voit, pas avant
+    if ('IntersectionObserver' in window) {
+      var vue = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        vue.disconnect(); section.classList.add('allume');
+      }, { threshold: 0.25 });
+      vue.observe(moniteur);
+    }
 
     // si le moniteur ne tient pas dans l'écran, on revient à la version posée
     function tient() {
@@ -195,7 +206,7 @@
       cible = borne((haut - r.top) / Math.max(1, course), 0, 1);
     }
     function rendu() {
-      var x = xDe(vu), w = trace.clientWidth;
+      var x = xDe(vu), w = largeur;
       revele.setAttribute('width', x.toFixed(2));
       lueur.setAttribute('x1', (x - 140).toFixed(2));
       lueur.setAttribute('x2', x.toFixed(2));
@@ -218,6 +229,7 @@
         e.classList.toggle('passe', k < c);
       });
       annonce.textContent = c === 6 ? annonce.getAttribute('data-texte') : '';
+      if (faits) { faits.inert = c !== 6; if (c !== 6) faits.open = false; }   // pas de focus clavier dans une étape invisible
     }
     function image(t) {
       var dt = Math.min(64, t - prec); prec = t;
@@ -240,8 +252,28 @@
         revele.setAttribute('width', '1000');
         return;
       }
+      largeur = trace.clientWidth;
       cran = -1; mesure(); rendu(); demande();
     }
+
+    // au clavier : Page suivante et Espace avancent d'un cran tant que le moniteur est fixé
+    function haut() { return scene.getBoundingClientRect().top + window.scrollY - $('.entete').offsetHeight; }
+    function course() { return scene.offsetHeight - plateau.offsetHeight; }
+    function qDuCran(k) { return k === 0 ? 0 : k === 6 ? 0.95 : (k + 0.8) * W; }
+    doc.addEventListener('keydown', function (e) {
+      if (!section.classList.contains('anime') || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('input, textarea, select, button, summary, a, pre, [role=tab], [tabindex], [contenteditable]')) return;
+      var sens = e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -1 : 0;
+      if (!sens) return;
+      mesure();
+      var fixe = scene.getBoundingClientRect().top <= $('.entete').offsetHeight + 1 && cible < 1;
+      if (!fixe) return;
+      var actuel = cranDe(cible), suivant = actuel + sens;
+      if (suivant < 0 || suivant > 6) return;                     // aux extrémités, la page reprend la main
+      e.preventDefault();
+      window.scrollTo({ top: haut() + qDuCran(suivant) * course(), behavior: calme() ? 'auto' : 'smooth' });
+    });
 
     mesure(); vu = cible; rendu();
     verifie();

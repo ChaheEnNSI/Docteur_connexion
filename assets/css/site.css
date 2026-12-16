@@ -203,7 +203,7 @@ h1{font-size:clamp(2.5rem,5.4vw,4.6rem);font-weight:650;letter-spacing:-.04em;li
   .etapes-ex>li:not(.ex-verdict){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 }
 .v-etq{font-size:.875rem;color:var(--muted)}
-.v-titre.v-titre{margin:6px 0 16px;font-size:clamp(1.4rem,2.7vw,2.05rem);font-weight:650;letter-spacing:-.025em;line-height:1.14;max-width:24em}
+.v-titre.v-titre{margin:6px 0 16px;font-size:clamp(1.4rem,2.7vw,2.05rem);font-weight:650;letter-spacing:-.025em;line-height:1.14;max-width:32em}
 .preuves{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.95rem}
 .preuves li{display:flex;align-items:flex-start;gap:8px}
 .preuves .ic{margin-top:.22em;color:var(--ok)}
@@ -237,9 +237,10 @@ h1{font-size:clamp(2.5rem,5.4vw,4.6rem);font-weight:650;letter-spacing:-.04em;li
 @keyframes onde{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 45%,transparent)}to{box-shadow:0 0 0 14px transparent}}
 
 .examen.anime .etapes-ex{display:grid}
-.examen.anime .etapes-ex>li{grid-area:1/1;border-top:0;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .22s ease,transform .62s var(--ressort),visibility 0s linear .62s}
+/* les étapes cachées restent lisibles par les lecteurs d'écran : on les rend transparentes, pas absentes */
+.examen.anime .etapes-ex>li{grid-area:1/1;border-top:0;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .22s ease,transform .62s var(--ressort)}
 .examen.anime .etapes-ex>li.passe{transform:translateY(-12px)}
-.examen.anime .etapes-ex>li.actif{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease .06s,transform .62s var(--ressort),visibility 0s}
+.examen.anime .etapes-ex>li.actif{opacity:1;pointer-events:auto;transform:none;transition:opacity .4s ease .06s,transform .62s var(--ressort)}
 .examen.anime .etapes-ex>li>*{transition:opacity .4s ease,transform .62s var(--ressort)}
 .examen.anime .etapes-ex>li:not(.actif)>.ex-d,.examen.anime .etapes-ex>li:not(.actif) .preuves{opacity:0;transform:translateY(10px)}
 .examen.anime .etapes-ex>li.actif>.ex-d{transition-delay:.09s}

@@ -28,6 +28,13 @@
 		t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'clair' : 'sombre';
 	}
 	h.setAttribute('data-theme', t);
+	// en ligne seulement : la police du texte part tout de suite (en file://, un préchargement échoue)
+	if (location.protocol !== 'file:') {
+		var l = document.createElement('link');
+		l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+		l.href = 'assets/polices/inter-latin-wght-normal.woff2';
+		document.head.appendChild(l);
+	}
 })();
 </script>
 <link rel="stylesheet" href="assets/css/site.css">
@@ -46,7 +53,7 @@
 
 <header class="entete">
 	<div class="boite entete-in">
-		<a class="marque" href="#haut"><img src="assets/images/icone-192.png" width="28" height="28" alt="">Docteur Connexion</a>
+		<a class="marque" href="#haut"><img src="assets/marque/icone-56.png" width="28" height="28" alt="">Docteur Connexion</a>
 		<nav class="nav" id="nav" aria-label="Sections de la page">
 			<ul>
 				<li><a href="#examen">L’examen</a></li>
@@ -75,7 +82,7 @@
 			<p class="chapo">Docteur Connexion examine ta connexion Internet maillon par maillon et ne rend un verdict que lorsqu’il a toutes ses preuves. Sinon, il te dit ce qui marche, ce qui est suspect et ce qui manque.</p>
 			<div class="hero-actions">
 				<a class="btn btn-plein btn-grand" id="dl-hero" href="telechargement/docteur-connexion-2.8.0.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg><span data-os-texte>Télécharger pour Windows</span></a>
-				<p class="hero-meta" data-os-meta>Version 2.8.0, pour Windows 10 et 11 et macOS 11 et plus. Zip de 7,2 Mo.</p>
+				<p class="hero-meta" data-os-meta>Windows 10 et 11, macOS 11 et plus. Zip de 7,2 Mo, version 2.8.0.</p>
 				<p class="hero-meta" data-os-note hidden>Docteur Connexion s’installe sur un ordinateur Windows ou Mac.</p>
 				<a class="lien" data-os-lien href="#installer">Voir comment l’installer</a>
 			</div>
@@ -229,7 +236,7 @@
 			</div>
 
 			<div class="fenetre">
-				<div class="fen-barre" aria-hidden="true"><img src="assets/images/icone-192.png" width="16" height="16" alt="">Docteur Connexion</div>
+				<div class="fen-barre" aria-hidden="true"><img src="assets/marque/icone-56.png" width="16" height="16" alt="">Docteur Connexion</div>
 				<ul class="mini-chaine mini-partagee" data-mini aria-hidden="true">
 					<li data-etat="ok">Ton appareil <span>OK</span></li>
 					<li data-etat="ok">La box <span>OK</span></li>
@@ -568,7 +575,7 @@
 
 <footer class="pied">
 	<div class="boite pied-in">
-		<p class="marque"><img src="assets/images/icone-192.png" width="28" height="28" alt="">Docteur Connexion</p>
+		<p class="marque"><img src="assets/marque/icone-56.png" width="28" height="28" alt="">Docteur Connexion</p>
 		<p class="pied-dl"><a href="telechargement/docteur-connexion-2.8.0.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg>Télécharger le zip (7,2 Mo)</a></p>
 		<p class="pied-version">Version 2.8.0, règles 1.10.0, préversion du 13 décembre 2026.</p>
 		<p class="pied-sha">SHA-256 <span class="mono">4DE978F7…10F57E66</span></p>
