@@ -222,40 +222,40 @@ h1{font-size:clamp(2.5rem,5.4vw,4.6rem);font-weight:650;letter-spacing:-.04em;li
 }
 
 /* défilement : le plateau se fixe sous l'en-tête, le défilement fait avancer l'examen */
-.examen.anime .scene{height:calc(100vh - var(--h-entete) + 7.5 * var(--pas,26vh))}
-@supports (height:100svh){.examen.anime .scene{height:calc(100svh - var(--h-entete) + 7.5 * var(--pas,26svh))}}
-.examen.anime .plateau{position:sticky;top:var(--h-entete);display:flex;align-items:center;height:calc(100vh - var(--h-entete))}
-@supports (height:100svh){.examen.anime .plateau{height:calc(100svh - var(--h-entete))}}
-.examen.anime .plateau>.boite{width:100%}
-.examen.anime .trace-lueur{opacity:.95}
-.examen.anime .tete{opacity:var(--o,0);transition:opacity .25s}
-.examen.anime .noeuds li:not(.atteint) .anneau{border-color:color-mix(in srgb,var(--muted) 38%,transparent);background:var(--surface);transform:scale(.8)}
-.examen.anime .noeuds li:not(.atteint) .anneau i{transform:scale(0)}
-.examen.anime .noeuds li:not(.atteint) .n-nom{color:var(--muted)}
-.examen.anime .noeuds li:not(.atteint) .n-etat{opacity:0;transform:translateY(5px)}
-.examen.anime .noeuds li.vient .anneau{box-shadow:0 0 0 0 var(--accent-shadow);animation:onde .9s var(--sortie)}
+.scrub .examen .scene{height:calc(100vh - var(--h-entete) + 7.5 * var(--pas,26vh))}
+@supports (height:100svh){.scrub .examen .scene{height:calc(100svh - var(--h-entete) + 7.5 * var(--pas,26svh))}}
+.scrub .examen .plateau{position:sticky;top:var(--h-entete);display:flex;align-items:center;height:calc(100vh - var(--h-entete))}
+@supports (height:100svh){.scrub .examen .plateau{height:calc(100svh - var(--h-entete))}}
+.scrub .examen .plateau>.boite{width:100%}
+.scrub .examen .trace-lueur{opacity:.95}
+.scrub .examen .tete{opacity:var(--o,0);transition:opacity .25s}
+.scrub .examen .noeuds li:not(.atteint) .anneau{border-color:color-mix(in srgb,var(--muted) 38%,transparent);background:var(--surface);transform:scale(.8)}
+.scrub .examen .noeuds li:not(.atteint) .anneau i{transform:scale(0)}
+.scrub .examen .noeuds li:not(.atteint) .n-nom{color:var(--muted)}
+.scrub .examen .noeuds li:not(.atteint) .n-etat{opacity:0;transform:translateY(5px)}
+.scrub .examen .noeuds li.vient .anneau{box-shadow:0 0 0 0 var(--accent-shadow);animation:onde .9s var(--sortie)}
 @keyframes onde{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 45%,transparent)}to{box-shadow:0 0 0 14px transparent}}
 
-.examen.anime .etapes-ex{display:grid}
+.scrub .examen .etapes-ex{display:grid}
 /* les étapes cachées restent lisibles par les lecteurs d'écran : on les rend transparentes, pas absentes */
-.examen.anime .etapes-ex>li{grid-area:1/1;border-top:0;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .22s ease,transform .62s var(--ressort)}
-.examen.anime .etapes-ex>li.passe{transform:translateY(-12px)}
-.examen.anime .etapes-ex>li.actif{opacity:1;pointer-events:auto;transform:none;transition:opacity .4s ease .06s,transform .62s var(--ressort)}
-.examen.anime .etapes-ex>li>*{transition:opacity .4s ease,transform .62s var(--ressort)}
-.examen.anime .etapes-ex>li:not(.actif)>.ex-d,.examen.anime .etapes-ex>li:not(.actif) .preuves{opacity:0;transform:translateY(10px)}
-.examen.anime .etapes-ex>li.actif>.ex-d{transition-delay:.09s}
-.examen.anime .etapes-ex>li.actif .preuves{transition-delay:.16s}
-.examen.anime .ex-verdict .coche{stroke-dashoffset:24;transition:stroke-dashoffset .5s var(--sortie)}
-.examen.anime .ex-verdict.actif .coche{stroke-dashoffset:0}
-.examen.anime .ex-verdict.actif li:nth-child(1) .coche{transition-delay:.38s}
-.examen.anime .ex-verdict.actif li:nth-child(2) .coche{transition-delay:.5s}
-.examen.anime .ex-verdict.actif li:nth-child(3) .coche{transition-delay:.62s}
+.scrub .examen .etapes-ex>li{grid-area:1/1;border-top:0;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .22s ease,transform .62s var(--ressort)}
+.scrub .examen .etapes-ex>li.passe{transform:translateY(-12px)}
+.scrub .examen .etapes-ex>li.actif{opacity:1;pointer-events:auto;transform:none;transition:opacity .4s ease .06s,transform .62s var(--ressort)}
+.scrub .examen .etapes-ex>li>*{transition:opacity .4s ease,transform .62s var(--ressort)}
+.scrub .examen .etapes-ex>li:not(.actif)>.ex-d,.scrub .examen .etapes-ex>li:not(.actif) .preuves{opacity:0;transform:translateY(10px)}
+.scrub .examen .etapes-ex>li.actif>.ex-d{transition-delay:.09s}
+.scrub .examen .etapes-ex>li.actif .preuves{transition-delay:.16s}
+.scrub .examen .ex-verdict .coche{stroke-dashoffset:24;transition:stroke-dashoffset .5s var(--sortie)}
+.scrub .examen .ex-verdict.actif .coche{stroke-dashoffset:0}
+.scrub .examen .ex-verdict.actif li:nth-child(1) .coche{transition-delay:.38s}
+.scrub .examen .ex-verdict.actif li:nth-child(2) .coche{transition-delay:.5s}
+.scrub .examen .ex-verdict.actif li:nth-child(3) .coche{transition-delay:.62s}
 .examen.allume .trace-fond{stroke-dasharray:1;stroke-dashoffset:1;animation:allumage 1.3s var(--sortie) .15s forwards}
 @keyframes allumage{to{stroke-dashoffset:0}}
 @media (min-width:960px) and (max-height:700px){
-  .examen.anime .trace{height:146px}
-  .examen.anime .etapes-ex>li{padding-block:12px}
-  .examen.anime .ex-mesure{font-size:.9rem}
+  .scrub .examen .trace{height:146px}
+  .scrub .examen .etapes-ex>li{padding-block:12px}
+  .scrub .examen .ex-mesure{font-size:.9rem}
 }
 
 /* ---------- sections ---------- */
@@ -428,9 +428,9 @@ html:not(.js) .fen-corps,html:not(.js) .os-corps{display:block}
   *,*::before,*::after{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;transition:none!important}
   body{font-size:11pt}
   .entete,.evitement,.bascule-liste,.copier,.theme-btn,.tete,.mon-avance,.lien,.mini-partagee{display:none!important}
-  .examen.anime .scene,.examen.anime .plateau{height:auto!important;position:static!important;display:block!important}
-  .examen.anime .etapes-ex{display:block!important}
-  .examen.anime .etapes-ex>li{border-top:1px solid var(--line)!important;padding-block:10pt!important}
+  .scrub .examen .scene,.scrub .examen .plateau{height:auto!important;position:static!important;display:block!important}
+  .scrub .examen .etapes-ex{display:block!important}
+  .scrub .examen .etapes-ex>li{border-top:1px solid var(--line)!important;padding-block:10pt!important}
   .panneau[hidden]{display:block!important}
   .panneau-titre{display:block!important}
   .js .mini-propre{position:static;width:auto;height:auto;clip-path:none}

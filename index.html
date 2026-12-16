@@ -22,7 +22,8 @@
 <script>
 (function () {
 	var h = document.documentElement, t = null;
-	h.className = 'js';
+	// le moniteur piloté par le défilement est actif d'emblée, sauf si l'on a demandé moins d'animations
+	h.className = 'js' + (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' scrub');
 	try { t = localStorage.getItem('dc-theme'); } catch (e) {}
 	if (t !== 'clair' && t !== 'sombre') {
 		t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'clair' : 'sombre';

@@ -91,7 +91,7 @@
     liens.forEach(function (a) { parId[a.getAttribute('href').slice(1)] = a; });
 
     function hauteur() { racine.style.setProperty('--h-entete', entete.offsetHeight + 'px'); }
-    hauteur();
+    requestAnimationFrame(hauteur);
 
     function ferme() { nav.classList.remove('ouvert'); menu.setAttribute('aria-expanded', 'false'); }
     menu.addEventListener('click', function () {
@@ -141,7 +141,7 @@
      lissé à chaque image ; les maillons et les légendes changent d'état par crans. */
   function initExamen() {
     var section = $('#examen'), scene = section && $('[data-scene]', section);
-    if (!scene || calme() || !window.requestAnimationFrame) return null;
+    if (!scene || calme() || !window.requestAnimationFrame || !racine.classList.contains('scrub')) return null;
 
     var moniteur = $('.moniteur', scene), plateau = $('.plateau', scene);
     var revele = $('[data-revele]', scene), lueur = $('[data-lueur]'), tete = $('[data-tete]', scene);
@@ -182,7 +182,7 @@
       return c;
     }
 
-    section.classList.add('anime');
+    section.classList.add('anime');   // repère pour les contrôles ; la mise en page vient de la classe « scrub » sur <html>
     var cible = 0, vu = 0, cran = -1, prec = 0, encours = false, largeur = trace.clientWidth;
     var faits = $('.repli-faits', scene);
     if ('ResizeObserver' in window) new ResizeObserver(function () { largeur = trace.clientWidth; rendu(); }).observe(trace);
@@ -240,15 +240,15 @@
       if (vu !== cible) requestAnimationFrame(image); else encours = false;
     }
     function demande() {
-      if (!section.classList.contains('anime')) return;
+      if (!racine.classList.contains('scrub')) return;
       mesure();
       if (!encours) { encours = true; prec = performance.now(); requestAnimationFrame(image); }
     }
     function verifie() {
-      section.classList.add('anime');
+      racine.classList.add('scrub'); section.classList.add('anime');
       var ok = tient();
       if (!ok) {
-        section.classList.remove('anime');
+        racine.classList.remove('scrub'); section.classList.remove('anime');
         noeuds.forEach(function (n) { n.classList.add('atteint'); });
         revele.setAttribute('width', '1000');
         return;
@@ -262,7 +262,7 @@
     function course() { return scene.offsetHeight - plateau.offsetHeight; }
     function qDuCran(k) { return k === 0 ? 0 : k === 6 ? 0.95 : (k + 0.8) * W; }
     doc.addEventListener('keydown', function (e) {
-      if (!section.classList.contains('anime') || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!racine.classList.contains('scrub') || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       var t = e.target;
       if (t && t.closest && t.closest('input, textarea, select, button, summary, a, pre, [role=tab], [tabindex], [contenteditable]')) return;
       var sens = e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -1 : 0;
@@ -443,13 +443,20 @@
   function demarre() {
     initTheme();
     var os = initSysteme();
-    var surEntete = initEntete();
-    $$('[data-bascule]').forEach(function (bloc) {
-      initBascule(bloc, bloc.getAttribute('data-bascule') === 'os' && os === 'mac' ? 1 : 0);
-    });
+    var surEntete = initEntete(), surExamen = null;
     initCopie();
     initImpression();
-    var surExamen = initExamen();
+    // le reste lit la mise en page : on le fait en tâches courtes, après le premier rendu
+    requestAnimationFrame(function () {
+      try {
+        $$('[data-bascule]').forEach(function (bloc) {
+          initBascule(bloc, bloc.getAttribute('data-bascule') === 'os' && os === 'mac' ? 1 : 0);
+        });
+      } catch (e) { secours(e); }
+      setTimeout(function () {
+        try { surExamen = initExamen(); auDefilement(); } catch (e) { secours(e); }
+      }, 0);
+    });
 
     var prevu = false;
     function auDefilement() {
@@ -463,11 +470,12 @@
     auDefilement();
   }
 
-  try { demarre(); }
-  catch (e) {
-    // en cas d'imprévu, on retombe sur la page sans script : tout est visible
+  // en cas d'imprévu, on retombe sur la page sans script : tout est visible
+  function secours(e) {
     racine.className = '';
     var ex = doc.getElementById('examen'); if (ex) ex.classList.remove('anime', 'allume');
     if (window.console) console.error(e);
   }
+  try { demarre(); }
+  catch (e) { secours(e); }
 })();
