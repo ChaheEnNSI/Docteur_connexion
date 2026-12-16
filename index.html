@@ -170,28 +170,24 @@
 	<div class="boite">
 		<header class="sec-tete">
 			<p class="sec-num"><span>01</span> — Le principe</p>
-			<h2 id="t-principe" data-mots>Pas de verdict sans preuve</h2>
+			<h2 id="t-principe">Pas de verdict sans preuve</h2>
 		</header>
 		<div class="sec-corps">
-			<p class="intro" data-app>Un débit ne dit pas pourquoi ça coince. Docteur Connexion cherche la cause, et s’interdit de la deviner.</p>
+			<p class="intro">Un débit ne dit pas pourquoi ça coince. Docteur Connexion cherche la cause, et s’interdit de la deviner.</p>
 			<ol class="points" role="list">
-				<li data-app>
+				<li>
 					<h3>Du plus proche au plus loin.</h3>
-					<p>Il commence par ton appareil, puis la box, Internet, l’annuaire des sites et la qualité. Une panne proche explique souvent tout ce qui suit.</p>
+					<p>Une panne proche explique souvent tout ce qui suit.</p>
 				</li>
-				<li data-app>
+				<li>
 					<h3>Toutes les preuves, ou pas de verdict.</h3>
 					<p>Chaque verdict a ses conditions. S’il en manque une seule, la cause reste une piste : elle ne devient jamais une conclusion.</p>
 				</li>
-				<li data-app>
+				<li>
 					<h3>« Je ne sais pas » est une réponse.</h3>
 					<p>Quand aucune cause n’est prouvée, il le dit, et liste ce qui fonctionne, ce qui reste suspect et ce qui n’a pas pu être mesuré.</p>
 				</li>
 			</ol>
-			<figure class="citation" data-app>
-				<blockquote><p>« Un fait non mesuré rend la condition “inconnue” : la règle ne peut pas être prouvée. »</p></blockquote>
-				<figcaption>— Guide des règles de l’appli</figcaption>
-			</figure>
 		</div>
 	</div>
 </section>
@@ -200,11 +196,11 @@
 	<div class="boite">
 		<header class="sec-tete">
 			<p class="sec-num"><span>02</span> — L’examen</p>
-			<h2 id="t-examen" data-mots>Trois questions, puis cinq maillons</h2>
+			<h2 id="t-examen">Trois questions, puis cinq maillons</h2>
 		</header>
 		<div class="sec-corps">
-			<p class="intro" data-app>D’abord trois questions : qu’est-ce qui ne va pas, quand, et où. Tes réponses orientent les tests : « le soir », par exemple, déclenche une surveillance.</p>
-			<div class="examen-boite" data-app>
+			<p class="intro">D’abord trois questions : qu’est-ce qui ne va pas, quand, et où. Tes réponses orientent les tests : « le soir », par exemple, déclenche une surveillance.</p>
+			<div class="examen-boite">
 				<span class="examen-plein" aria-hidden="true"></span>
 				<span class="examen-tete" aria-hidden="true"><svg class="pouls" viewBox="0 0 44 16"><use href="#i-pouls"/></svg></span>
 				<ol class="examen" role="list">
@@ -258,10 +254,10 @@
 	<div class="boite">
 		<header class="sec-tete">
 			<p class="sec-num"><span>03</span> — Exemples</p>
-			<h2 id="t-exemples" data-mots>Trois issues possibles</h2>
+			<h2 id="t-exemples">Trois issues possibles</h2>
 		</header>
 		<div class="sec-corps">
-			<div class="onglets" data-onglets data-app>
+			<div class="onglets" data-onglets>
 				<div class="onglets-liste" data-liste aria-labelledby="t-exemples">
 					<button type="button" data-onglet="ex-prouve">Verdict prouvé</button>
 					<button type="button" data-onglet="ex-cause">Cause non trouvée</button>
@@ -293,8 +289,6 @@
 										<li><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Ton DNS ne répond pas</li>
 										<li><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Un DNS public répond</li>
 									</ul>
-									<h4>Pourquoi</h4>
-									<p class="ecran-texte">L’appli a joint Internet par adresse (OK) puis par nom (échec avec ton DNS, succès avec un DNS public) : la panne est donc le DNS.</p>
 									<h4>Que faire</h4>
 									<ol class="a-faire" role="list">
 										<li>Redémarre ta box, puis relance le diagnostic.</li>
@@ -369,7 +363,7 @@
 
 				</div>
 			</div>
-			<p class="legende" data-app>Reconstitutions de l’écran de l’appli à partir des exports de son simulateur. Les textes de l’appli sont reproduits tels quels.</p>
+			<p class="legende">Reconstitutions de l’écran de l’appli à partir des exports de son simulateur. Les textes de l’appli sont reproduits tels quels.</p>
 		</div>
 	</div>
 </section>
@@ -378,20 +372,20 @@
 	<div class="boite">
 		<header class="sec-tete">
 			<p class="sec-num"><span>04</span> — Après le verdict</p>
-			<h2 id="t-apres" data-mots>Ce qu’il fait ensuite</h2>
+			<h2 id="t-apres">Ce qu’il fait ensuite</h2>
 		</header>
 		<div class="sec-corps">
 			<ul class="suite" role="list">
-				<li data-app><strong>Corriger pour moi.</strong> Seulement les réglages de ton ordinateur (DNS, cache DNS, adresse IP, proxy, heure), jamais la box. Avec ton accord, noté dans un journal, annulable. Proposé seulement si ses conditions de sécurité sont mesurées.</li>
-				<li data-app><strong>Me guider, m’expliquer.</strong> Les étapes pas à pas, ou le pourquoi en mots simples. Un mode Pro donne les explications techniques.</li>
-				<li data-app><strong>Appeler l’opérateur.</strong> Le bon numéro, les horaires, et un texte prêt à lire, rempli avec tes mesures.</li>
-				<li data-app><strong>Dossier de preuve.</strong> Un rapport PDF de tes mesures, rangé dans Documents › Docteur Connexion › Rapports.</li>
-				<li data-app><strong>Le test près de la box.</strong> Mesurer le débit près de la box puis là où tu es oriente vers le Wi-Fi ou vers la ligne. Le résultat est gardé 30 minutes sur le même réseau.</li>
-				<li data-app><strong>Surveillance.</strong> Une mesure par minute tant que l’appli est ouverte : coupures horodatées, heures les plus touchées, soirs dégradés.</li>
-				<li data-app><strong>Partage de connexion.</strong> Il reconnaît quand l’ordinateur passe par ton téléphone et adapte tout le diagnostic, sans accuser la box.</li>
-				<li data-app><strong>Carte Wi-Fi.</strong> Promène-toi avec l’ordinateur et clique là où tu es sur le plan : le signal est mesuré point par point ; la couverture entre les points est estimée, et affichée comme telle.</li>
+				<li><strong>Corriger pour moi.</strong> Seulement les réglages de ton ordinateur (DNS, cache DNS, adresse IP, proxy, heure), jamais la box. Avec ton accord, noté dans un journal, annulable. Proposé seulement si ses conditions de sécurité sont mesurées.</li>
+				<li><strong>Me guider, m’expliquer.</strong> Les étapes pas à pas, ou le pourquoi en mots simples. Un mode Pro donne les explications techniques.</li>
+				<li><strong>Appeler l’opérateur.</strong> Le bon numéro, les horaires, et un texte prêt à lire, rempli avec tes mesures.</li>
+				<li><strong>Dossier de preuve.</strong> Un rapport PDF de tes mesures, rangé dans Documents › Docteur Connexion › Rapports.</li>
+				<li><strong>Le test près de la box.</strong> Mesurer le débit près de la box puis là où tu es oriente vers le Wi-Fi ou vers la ligne.</li>
+				<li><strong>Surveillance.</strong> Une mesure par minute tant que l’appli est ouverte : coupures horodatées, heures les plus touchées, soirs dégradés.</li>
+				<li><strong>Partage de connexion.</strong> Il reconnaît quand l’ordinateur passe par ton téléphone et adapte tout le diagnostic, sans accuser la box.</li>
+				<li><strong>Carte Wi-Fi.</strong> Promène-toi avec l’ordinateur et clique là où tu es sur le plan : le signal est mesuré point par point ; la couverture entre les points est estimée, et affichée comme telle.</li>
 			</ul>
-			<details class="repli repli-large" data-app>
+			<details class="repli repli-large">
 				<summary>Les 27 verdicts qu’il sait prouver</summary>
 				<div class="verdicts">
 					<section>
@@ -456,11 +450,11 @@
 	<div class="boite">
 		<header class="sec-tete">
 			<p class="sec-num"><span>05</span> — Installer</p>
-			<h2 id="t-installer" data-mots>Installer Docteur Connexion</h2>
+			<h2 id="t-installer">Installer Docteur Connexion</h2>
 		</header>
 		<div class="sec-corps">
 
-			<div class="dl-carte" data-app>
+			<div class="dl-carte">
 				<div class="dl-fichier">
 					<div>
 						<p class="dl-nom mono">docteur-connexion-2.8.0.zip</p>
@@ -475,6 +469,9 @@
 					</div>
 					<p class="sha mono" id="sha" data-valeur="4DE978F778E614D460D925956EA27833FBFC0AEF6EC5BCF853A739A110F57E66"><span>4DE978F7</span><span>78E614D4</span><span>60D92595</span><span>6EA27833</span><span>FBFC0AEF</span><span>6EC5BCF8</span><span>53A739A1</span><span>10F57E66</span></p>
 					<p class="sha-texte">L’empreinte SHA-256 est l’identité du fichier : un seul octet modifié, et elle change complètement. Compare-la avant d’installer (majuscules ou minuscules, peu importe).</p>
+					<details class="repli repli-cmd">
+						<summary>Comparer l’empreinte sur ton ordinateur</summary>
+						<div class="cmds">
 					<div class="cmd">
 						<div class="cmd-tete"><p class="cmd-etq" id="cmd-win-etq">Windows (PowerShell)</p><button class="copier" type="button" data-copie="#cmd-win" aria-describedby="cmd-win-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button></div>
 						<pre tabindex="0" aria-labelledby="cmd-win-etq"><code id="cmd-win">Get-FileHash "$env:USERPROFILE\Downloads\docteur-connexion-2.8.0.zip" -Algorithm SHA256</code></pre>
@@ -483,6 +480,8 @@
 						<div class="cmd-tete"><p class="cmd-etq" id="cmd-mac-etq">Mac (Terminal)</p><button class="copier" type="button" data-copie="#cmd-mac" aria-describedby="cmd-mac-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button></div>
 						<pre tabindex="0" aria-labelledby="cmd-mac-etq"><code id="cmd-mac">shasum -a 256 ~/Downloads/docteur-connexion-2.8.0.zip</code></pre>
 					</div>
+						</div>
+					</details>
 					<details class="repli">
 						<summary>Ce que l’empreinte prouve, et ce qu’elle ne prouve pas</summary>
 						<p>Elle prouve que ton fichier est identique à celui publié ici : rien n’a été abîmé ni modifié pendant le téléchargement. Elle ne prouve pas qui l’a publié : quelqu’un qui modifierait le fichier pourrait aussi modifier cette page. Elle protège donc d’un téléchargement corrompu, pas d’un site piraté.</p>
@@ -490,7 +489,7 @@
 				</div>
 			</div>
 
-			<div class="onglets onglets-os" data-onglets="os" data-app>
+			<div class="onglets onglets-os" data-onglets="os">
 				<div class="onglets-liste" data-liste aria-label="Windows ou Mac">
 					<button type="button" data-onglet="os-windows">Windows</button>
 					<button type="button" data-onglet="os-mac">Mac</button>
@@ -562,7 +561,7 @@
 				</div>
 			</div>
 
-			<div class="autres" data-app>
+			<div class="autres">
 				<h3 class="petit-titre">Autres appareils</h3>
 				<p><strong>Linux</strong> : pas d’installateur ; les curieux peuvent utiliser la ligne de commande (<code>pip install .</code> puis <code>docteur-connexion</code>), non validée sur un vrai poste.</p>
 				<p><strong>iPhone et Android</strong> : pas encore, une version pour téléphone est en préparation.</p>
@@ -575,26 +574,31 @@
 	<div class="boite">
 		<header class="sec-tete">
 			<p class="sec-num"><span>06</span> — Tes données</p>
-			<h2 id="t-donnees" data-mots>Tes données restent chez toi</h2>
+			<h2 id="t-donnees">Tes données restent chez toi</h2>
 		</header>
 		<div class="sec-corps">
 			<dl class="donnees">
-				<div data-app>
+				<div>
 					<dt>Sur ton ordinateur.</dt>
-					<dd>Profil, réglages, historique, journal des corrections et surveillance sont enregistrés localement (Windows : <code>%APPDATA%\DocteurConnexion</code>). Les rapports vont dans Documents › Docteur Connexion › Rapports.</dd>
+					<dd>Profil, réglages, historique, journal des corrections et surveillance sont enregistrés localement (Windows : <code>%APPDATA%\DocteurConnexion</code>).</dd>
 				</div>
-				<div data-app>
+				<div>
 					<dt>Rien n’est envoyé à l’équipe.</dt>
 					<dd>Le serveur de l’équipe n’existe pas encore : un signalement reste en file d’attente sur ton ordinateur.</dd>
 				</div>
-				<div data-app>
+				<div>
 					<dt>Les exports sont anonymisés par défaut.</dt>
 					<dd>Quand tu exportes un diagnostic, tes adresses, l’adresse MAC et le nom de ton Wi-Fi sont remplacés par des pseudonymes comme <code>[IPv4 privée R1-H1]</code> ou <code>[Wi-Fi-1]</code>.</dd>
 				</div>
-				<div data-app>
-					<dt>Les serveurs contactés pour mesurer</dt>
-					<dd>
-						<table role="table" class="tableau tableau-serveurs">
+				<div>
+					<dt>Ce site.</dt>
+					<dd>Aucun cookie, aucun traceur, aucune ressource externe : il fonctionne même hors ligne. Seule ta préférence de thème est gardée, dans ton navigateur.</dd>
+				</div>
+			</dl>
+			<details class="repli repli-large">
+				<summary>Les serveurs contactés pour mesurer</summary>
+				<div class="serveurs">
+					<table role="table" class="tableau tableau-serveurs">
 							<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Service</th><th scope="col" role="columnheader">Adresses</th><th scope="col" role="columnheader">Sert à</th></tr></thead>
 							<tbody role="rowgroup">
 								<tr role="row"><th scope="row" role="rowheader">Cloudflare</th><td role="cell"><code>1.1.1.1</code> <code>speed.cloudflare.com</code> <code>time.cloudflare.com</code></td><td role="cell">joignabilité, DNS public, débit, heure</td></tr>
@@ -604,14 +608,9 @@
 								<tr role="row"><th scope="row" role="rowheader">NTP Pool</th><td role="cell"><code>pool.ntp.org</code></td><td role="cell">heure</td></tr>
 							</tbody>
 						</table>
-						<p class="legende">Ainsi que les adresses IPv6 de Cloudflare, Google et Quad9.</p>
-					</dd>
+					<p class="legende">Ainsi que les adresses IPv6 de Cloudflare, Google et Quad9.</p>
 				</div>
-				<div data-app>
-					<dt>Ce site.</dt>
-					<dd>Aucun cookie, aucun traceur, aucune ressource externe : il fonctionne même hors ligne. Seule ta préférence de thème est gardée, dans ton navigateur.</dd>
-				</div>
-			</dl>
+			</details>
 		</div>
 	</div>
 </section>
@@ -620,19 +619,19 @@
 	<div class="boite">
 		<header class="sec-tete">
 			<p class="sec-num"><span>07</span> — État du projet</p>
-			<h2 id="t-etat" data-mots>Ce qui est prouvé, et ce qui ne l’est pas encore</h2>
+			<h2 id="t-etat">Ce qui est prouvé, et ce qui ne l’est pas encore</h2>
 		</header>
 		<div class="sec-corps">
-			<p class="intro" data-app>Un outil qui ne conclut que sur des preuves ne pouvait pas se présenter autrement. Voici où en est la version 2.8.0, au 13 décembre 2026.</p>
+			<p class="intro">Un outil qui ne conclut que sur des preuves ne pouvait pas se présenter autrement. Voici où en est la version 2.8.0, au 13 décembre 2026.</p>
 			<ul class="registre" role="list">
-				<li data-app><span class="etq etq-verifie">VÉRIFIÉ</span><h3>Tests automatiques</h3><p>583 tests Python (dont 24 tests d’interface), 103 tests du moteur TypeScript et 13 de l’appli TypeScript, tous réussis.</p></li>
-				<li data-app><span class="etq etq-verifie">VÉRIFIÉ</span><h3>Deux moteurs, un même avis</h3><p>Le moteur Python et le moteur TypeScript (celui des futures applis pour téléphone) rendent les mêmes verdicts sur 2 160 cas. Cet accord ne prouve pas qu’ils ont raison : des scénarios indépendants le vérifient.</p></li>
-				<li data-app><span class="etq etq-simule">SIMULÉ</span><h3>Simulateur de pannes</h3><p>101 scénarios, dont 28 contre-exemples, soit 112 étapes : 92 conformes, 11 validées en partie, 6 impossibles à valider faute de capteur, 3 écarts connus et documentés. Par exemple, la correction automatique d’un DNS en panne n’est aujourd’hui jamais proposée ; la décision est en cours.</p></li>
-				<li data-app><span class="etq etq-mac">VALIDÉ SUR MAC</span><h3>Tests sur un vrai Mac</h3><p>Plusieurs séries de tests physiques réussies sur un MacBook Air, avec une box fibre et un partage de connexion iPhone.</p></li>
-				<li data-app><span class="etq etq-avalider">À VALIDER</span><h3>Windows</h3><p>L’installation a abouti sur un PC Windows 11, mais aucun vrai diagnostic n’y a encore été validé physiquement : seul le rejeu d’un export l’a été.</p></li>
-				<li data-app><span class="etq etq-avalider">À VALIDER</span><h3>Les seuils</h3><p>Les seuils des règles (temps de réponse, signal, débit…) sont des valeurs de départ, à calibrer sur des pannes réelles.</p></li>
-				<li data-app><span class="etq etq-avenir">À VENIR</span><h3>Pas encore mesuré</h3><p>Débit montant, gigue, pertes de paquets, stabilité, et le dialogue avec la box.</p></li>
-				<li data-app><span class="etq etq-avenir">À VENIR</span><h3>Téléphones</h3><p>Applis iPhone et Android, comptes et synchronisation chiffrée, mises à jour automatiques.</p></li>
+				<li><span class="etq etq-verifie">VÉRIFIÉ</span><h3>Tests automatiques</h3><p>583 tests Python (dont 24 tests d’interface), 103 tests du moteur TypeScript et 13 de l’appli TypeScript, tous réussis.</p></li>
+				<li><span class="etq etq-verifie">VÉRIFIÉ</span><h3>Deux moteurs, un même avis</h3><p>Le moteur Python et le moteur TypeScript (celui des futures applis pour téléphone) rendent les mêmes verdicts sur 2 160 cas. Cet accord ne prouve pas qu’ils ont raison : des scénarios indépendants le vérifient.</p></li>
+				<li><span class="etq etq-simule">SIMULÉ</span><h3>Simulateur de pannes</h3><p>101 scénarios, dont 28 contre-exemples, soit 112 étapes : 92 conformes, 11 validées en partie, 6 impossibles à valider faute de capteur, 3 écarts connus et documentés. Par exemple, la correction automatique d’un DNS en panne n’est aujourd’hui jamais proposée ; la décision est en cours.</p></li>
+				<li><span class="etq etq-mac">VALIDÉ SUR MAC</span><h3>Tests sur un vrai Mac</h3><p>Plusieurs séries de tests physiques réussies sur un MacBook Air, avec une box fibre et un partage de connexion iPhone.</p></li>
+				<li><span class="etq etq-avalider">À VALIDER</span><h3>Windows</h3><p>L’installation a abouti sur un PC Windows 11, mais aucun vrai diagnostic n’y a encore été validé physiquement : seul le rejeu d’un export l’a été.</p></li>
+				<li><span class="etq etq-avalider">À VALIDER</span><h3>Les seuils</h3><p>Les seuils des règles (temps de réponse, signal, débit…) sont des valeurs de départ, à calibrer sur des pannes réelles.</p></li>
+				<li><span class="etq etq-avenir">À VENIR</span><h3>Pas encore mesuré</h3><p>Débit montant, gigue, pertes de paquets, stabilité, et le dialogue avec la box.</p></li>
+				<li><span class="etq etq-avenir">À VENIR</span><h3>Téléphones</h3><p>Applis iPhone et Android, comptes et synchronisation chiffrée, mises à jour automatiques.</p></li>
 			</ul>
 		</div>
 	</div>
@@ -646,7 +645,6 @@
 		<p class="pied-dl"><a href="telechargement/docteur-connexion-2.8.0.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg>Télécharger le zip (7,2 Mo)</a></p>
 		<p class="mono pied-version">version 2.8.0 · règles 1.10.0 · préversion du 13 décembre 2026</p>
 		<p class="mono pied-sha">SHA-256 4DE978F7…10F57E66</p>
-		<p class="pied-note">Ce site fonctionne hors ligne : aucun cookie, aucun traceur, aucune ressource externe.</p>
 	</div>
 </footer>
 

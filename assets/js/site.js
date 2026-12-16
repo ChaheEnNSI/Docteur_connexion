@@ -83,41 +83,6 @@
     return os;
   }
 
-  /* ---------- titres découpés en mots (pour les faire monter un par un) ---------- */
-  function decoupe(el) {
-    var texte = el.textContent;
-    var lu = doc.createElement('span'); lu.className = 'vh'; lu.textContent = texte;
-    var vu = doc.createElement('span'); vu.setAttribute('aria-hidden', 'true');
-    texte.split(' ').forEach(function (mot, k) {
-      var cache = doc.createElement('span'); cache.className = 'mot';
-      var dedans = doc.createElement('span'); dedans.textContent = mot; dedans.style.setProperty('--k', k);
-      cache.appendChild(dedans);
-      if (k) vu.appendChild(doc.createTextNode(' '));
-      vu.appendChild(cache);
-    });
-    el.textContent = '';
-    el.appendChild(lu); el.appendChild(vu);
-  }
-
-  /* ---------- apparitions au défilement ---------- */
-  function initApparitions() {
-    var blocs = $$('[data-app], .sec');
-    if (calme() || !('IntersectionObserver' in window)) {
-      blocs.forEach(function (b) { b.classList.add('vu'); });
-      return;
-    }
-    var veille = new IntersectionObserver(function (entrees) {
-      var rang = 0;
-      entrees.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        if (e.target.hasAttribute('data-app')) e.target.style.setProperty('--d', rang++);
-        e.target.classList.add('vu');
-        veille.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    blocs.forEach(function (b) { veille.observe(b); });
-  }
-
   /* ---------- en-tête : menu, lien actif ---------- */
   function initEntete() {
     var entete = $('.entete'), nav = $('#nav'), menu = $('.menu-btn'), trait = $('.nav-trait');
@@ -425,7 +390,6 @@
   function demarre() {
     initTheme();
     var os = initSysteme();
-    if (!calme()) $$('[data-mots]').forEach(decoupe);
 
     $$('[data-onglets]').forEach(function (bloc) {
       initOnglets(bloc, bloc.getAttribute('data-onglets') === 'os' && os === 'mac' ? 1 : 0);
@@ -435,7 +399,6 @@
     var surEntete = initEntete();
     var surExamen = initExamen();
     initRejeu();
-    initApparitions();
 
     var prevu = false;
     function auDefilement() {
