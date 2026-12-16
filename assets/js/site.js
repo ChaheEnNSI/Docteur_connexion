@@ -11,6 +11,8 @@
   var mvt = mq('(prefers-reduced-motion: reduce)');
   var calme = function () { return mvt.matches; };
   var borne = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var lisse = function (t) { t = borne(t, 0, 1); return t * t * (3 - 2 * t); };
+  var ressort = function () { return getComputedStyle(racine).getPropertyValue('--ressort').trim() || 'cubic-bezier(.34,1.32,.64,1)'; };
 
   /* ---------- thème ---------- */
   var CLE_THEME = 'dc-theme';
@@ -28,7 +30,6 @@
     var suivant = racine.getAttribute('data-theme') === 'clair' ? 'sombre' : 'clair';
     try { localStorage.setItem(CLE_THEME, suivant); } catch (e) {}
     if (!doc.startViewTransition || calme()) { poseTheme(suivant); return; }
-
     // le nouveau thème s'ouvre en cercle depuis le bouton
     var b = ev.currentTarget.getBoundingClientRect();
     var x = b.left + b.width / 2, y = b.top + b.height / 2;
@@ -39,7 +40,7 @@
     passage.ready.then(function () {
       racine.animate(
         { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rayon + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 620, easing: 'cubic-bezier(.3,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
+        { duration: 640, easing: 'cubic-bezier(.3,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
       );
     }).catch(function () {});
   }
@@ -83,11 +84,14 @@
     return os;
   }
 
-  /* ---------- en-tête : menu, lien actif ---------- */
+  /* ---------- en-tête : hauteur, menu, lien actif ---------- */
   function initEntete() {
     var entete = $('.entete'), nav = $('#nav'), menu = $('.menu-btn'), trait = $('.nav-trait');
     var liens = $$('a', nav), parId = {};
     liens.forEach(function (a) { parId[a.getAttribute('href').slice(1)] = a; });
+
+    function hauteur() { racine.style.setProperty('--h-entete', entete.offsetHeight + 'px'); }
+    hauteur();
 
     function ferme() { nav.classList.remove('ouvert'); menu.setAttribute('aria-expanded', 'false'); }
     menu.addEventListener('click', function () {
@@ -123,111 +127,139 @@
         var courant = null;
         $$('main > section').forEach(function (s) { if (visibles[s.id]) courant = s.id; });
         marque(courant ? parId[courant] : null);
-      }, { rootMargin: '-42% 0px -56% 0px' });
+      }, { rootMargin: '-45% 0px -54% 0px' });
       $$('main > section').forEach(function (s) { guet.observe(s); });
     }
-    window.addEventListener('resize', placeTrait);
+    window.addEventListener('resize', function () { hauteur(); placeTrait(); });
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(placeTrait);
 
     return function (y) { entete.classList.toggle('defile', y > 8); };
   }
 
-  /* ---------- le rejeu du scénario « DNS en panne » ---------- */
-  function initRejeu() {
-    var boite = $('[data-rejeu]');
-    if (!boite) return;
-    var maillons = $$('.maillon', boite), annonce = $('[data-annonce]', boite), bouton = $('[data-rejouer]', boite), statut = $('[data-statut]', boite);
-    var PAS = 900;            // durée d'un maillon
-    var minuteries = [];
-    function plusTard(fn, ms) { minuteries.push(setTimeout(fn, ms)); }
+  /* ---------- le moniteur d'examen ----------
+     Le défilement fait avancer l'examen. Le tracé suit la main au plus près,
+     lissé à chaque image ; les maillons et les légendes changent d'état par crans. */
+  function initExamen() {
+    var section = $('#examen'), scene = section && $('[data-scene]', section);
+    if (!scene || calme() || !window.requestAnimationFrame) return null;
 
-    function remetAZero() {
-      minuteries.forEach(clearTimeout); minuteries = [];
-      annonce.textContent = ''; statut.textContent = '';
-      boite.classList.add('net');
-      boite.classList.remove('imprime', 'suit');
-      boite.setAttribute('data-phase', 'attente');
-      maillons.forEach(function (m) { m.classList.remove('encours', 'fait', 'lie'); });
-      void boite.offsetWidth;
-      boite.classList.remove('net');
+    var moniteur = $('.moniteur', scene), plateau = $('.plateau', scene);
+    var revele = $('[data-revele]', scene), lueur = $('[data-lueur]'), tete = $('[data-tete]', scene);
+    var avance = $('[data-avance]', scene), trace = $('.trace', scene), annonce = $('[data-annonce]', section);
+    var noeuds = $$('.noeuds li', scene), etapes = $$('[data-etapes] > li', scene);
+    var route = $('.trace-fond', scene);
+    var NX = [100, 300, 500, 700, 900];   // abscisses des maillons dans le tracé (0 à 1000)
+    var N = etapes.length;                // 7 crans : questions, 5 maillons, verdict
+    var W = 1 / (N + 0.5);                // un demi-cran de plus : le verdict reste à l'écran avant que le moniteur ne reparte
+
+    // table x → y du tracé, pour poser la tête exactement sur la ligne
+    var table = [], longueur = route.getTotalLength();
+    for (var i = 0; i <= 600; i++) { var pt = route.getPointAtLength(longueur * i / 600); table.push([pt.x, pt.y]); }
+    function yA(x) {
+      for (var k = 1; k < table.length; k++) {
+        if (table[k][0] >= x) {
+          var a = table[k - 1], b = table[k], t = (x - a[0]) / ((b[0] - a[0]) || 1);
+          return a[1] + (b[1] - a[1]) * t;
+        }
+      }
+      return table[table.length - 1][1];
     }
-    function termine(avecAnnonce, imprime) {
-      if (imprime) boite.classList.add('imprime');   // la tête d'impression descend sur le verdict
-      boite.setAttribute('data-phase', 'fini');
-      if (avecAnnonce) annonce.textContent = annonce.getAttribute('data-texte');
+    // q (0 à 1) → abscisse de la tête : chaque cran commence par le trajet jusqu'à son maillon
+    function xDe(q) {
+      if (q < W) return 0;
+      for (var k = 1; k <= 5; k++) {
+        var debut = k * W, arrivee = (k + 0.55) * W, de = k === 1 ? 0 : NX[k - 2], a = NX[k - 1];
+        if (q < arrivee) return de + (a - de) * lisse((q - debut) / (arrivee - debut));
+        if (q < (k + 1) * W) return a;
+      }
+      return 900 + 100 * lisse((q - 6 * W) / (0.55 * W));
     }
-    function joue() {
-      if (calme()) { annonce.textContent = ''; termine(true); return; }
-      remetAZero();
-      boite.setAttribute('data-phase', 'lecture');
-      maillons.forEach(function (m, i) {
-        var t = i * PAS;
-        if (i) plusTard(function () { maillons[i - 1].classList.add('lie'); }, t);
-        plusTard(function () {
-          m.classList.add('encours');
-          statut.textContent = 'EXAMEN EN COURS \u00b7 ' + $('.m-nom', m).textContent.toUpperCase();
-        }, t + (i ? 330 : 0));
-        plusTard(function () { m.classList.remove('encours'); m.classList.add('fait'); }, t + 680);
+    function cranDe(q) {
+      var c = 0;
+      for (var k = 1; k <= 5; k++) if (q >= (k + 0.55) * W) c = k;
+      if (q >= (6 + 0.55) * W) c = 6;   // le verdict a son cran, comme chaque maillon
+      return c;
+    }
+
+    section.classList.add('anime', 'allume');
+    var cible = 0, vu = 0, cran = -1, prec = 0, encours = false;
+
+    // si le moniteur ne tient pas dans l'écran, on revient à la version posée
+    function tient() {
+      var dispo = innerHeight - $('.entete').offsetHeight;
+      return moniteur.offsetHeight <= dispo - 8;
+    }
+    function mesure() {
+      var r = scene.getBoundingClientRect(), haut = $('.entete').offsetHeight;
+      var course = scene.offsetHeight - plateau.offsetHeight;
+      cible = borne((haut - r.top) / Math.max(1, course), 0, 1);
+    }
+    function rendu() {
+      var x = xDe(vu), w = trace.clientWidth;
+      revele.setAttribute('width', x.toFixed(2));
+      lueur.setAttribute('x1', (x - 140).toFixed(2));
+      lueur.setAttribute('x2', x.toFixed(2));
+      tete.style.transform = 'translate(' + (x / 1000 * w).toFixed(2) + 'px,' + yA(x).toFixed(2) + 'px)';
+      tete.style.setProperty('--o', x > 0.5 && x < 999 ? 1 : 0);
+      avance.style.setProperty('--q', vu.toFixed(4));
+
+      var c = cranDe(vu);
+      if (c === cran) return;
+      var avant = cran; cran = c;
+      noeuds.forEach(function (n, k) {
+        var atteint = c >= k + 1;
+        if (atteint && !n.classList.contains('atteint') && avant !== -1) {
+          n.classList.remove('vient'); void n.offsetWidth; n.classList.add('vient');
+        }
+        n.classList.toggle('atteint', atteint);
       });
-      plusTard(function () { termine(true, true); }, maillons.length * PAS + 160);
-    }
-
-    bouton.addEventListener('click', joue);
-
-    // chaque preuve désigne le maillon où elle a été mesurée, et l'inverse
-    var preuves = $$('.v-preuves li', boite), faits = $$('.faits li', boite), tactile = false;
-    function eteint() {
-      boite.classList.remove('suit');
-      maillons.concat(preuves, faits).forEach(function (e) { e.classList.remove('cible'); });
-    }
-    function designe(cle, clesFaits) {
-      if (boite.getAttribute('data-phase') !== 'fini') return;
-      boite.classList.add('suit');
-      maillons.forEach(function (m) { m.classList.toggle('cible', m.getAttribute('data-cle') === cle); });
-      preuves.concat(faits).forEach(function (e) { e.classList.toggle('cible', clesFaits.indexOf(e.getAttribute('data-fait')) > -1); });
-    }
-    function relie(element, cle, clesFaits) {
-      element.addEventListener('pointerenter', function (e) { tactile = e.pointerType === 'touch'; if (!tactile) designe(cle, clesFaits); });
-      element.addEventListener('pointerleave', function () { if (!tactile) eteint(); });
-      element.addEventListener('click', function (e) {   // au doigt : un appui allume, un autre éteint
-        if (!tactile) return;
-        var allume = element.classList.contains('cible') && boite.classList.contains('suit');
-        eteint(); if (!allume) designe(cle, clesFaits);
-        e.stopPropagation();
+      etapes.forEach(function (e, k) {
+        e.classList.toggle('actif', k === c);
+        e.classList.toggle('passe', k < c);
       });
+      annonce.textContent = c === 6 ? annonce.getAttribute('data-texte') : '';
     }
-    preuves.forEach(function (pr) { relie(pr, pr.getAttribute('data-maillon'), [pr.getAttribute('data-fait')]); });
-    maillons.forEach(function (m) {
-      var cle = m.getAttribute('data-cle');
-      var liees = preuves.filter(function (pr) { return pr.getAttribute('data-maillon') === cle; });
-      if (liees.length) relie(m, cle, liees.map(function (pr) { return pr.getAttribute('data-fait'); }));
-    });
-    doc.addEventListener('click', function () { if (tactile) eteint(); });
+    function image(t) {
+      var dt = Math.min(64, t - prec); prec = t;
+      vu += (cible - vu) * (1 - Math.exp(-dt / 95));   // lissage : la tête rattrape la main sans à-coups
+      if (Math.abs(cible - vu) < 0.0004) vu = cible;
+      rendu();
+      if (vu !== cible) requestAnimationFrame(image); else encours = false;
+    }
+    function demande() {
+      if (!section.classList.contains('anime')) return;
+      mesure();
+      if (!encours) { encours = true; prec = performance.now(); requestAnimationFrame(image); }
+    }
+    function verifie() {
+      section.classList.add('anime');
+      var ok = tient();
+      if (!ok) {
+        section.classList.remove('anime');
+        noeuds.forEach(function (n) { n.classList.add('atteint'); });
+        revele.setAttribute('width', '1000');
+        return;
+      }
+      cran = -1; mesure(); rendu(); demande();
+    }
 
-    if (calme() || !('IntersectionObserver' in window)) { termine(false); return; }
-    boite.setAttribute('data-phase', 'attente');
-    // départ quand on voit vraiment la chaîne : en ligne (ordinateur), dès que les anneaux
-    // et les noms sont à l'écran ; en colonne (téléphone), quand son haut a remonté au-dessus du milieu
-    var chaine = $('.chaine', boite);
-    var seuils = []; for (var s = 0; s <= 40; s++) seuils.push(s / 40);
-    var premier = new IntersectionObserver(function (entrees) {
-      var e = entrees[entrees.length - 1];
-      if (!e.isIntersecting) return;
-      var visible = e.intersectionRect.height, enLigne = innerWidth >= 860;
-      if (enLigne ? visible < Math.min(130, e.boundingClientRect.height) : e.boundingClientRect.top > innerHeight * 0.55) return;
-      premier.disconnect();
-      // on laisse le haut de page finir d'arriver avant de lancer l'examen
-      setTimeout(joue, Math.max(0, 1500 - performance.now()));
-    }, { threshold: seuils });
-    premier.observe(chaine);
+    mesure(); vu = cible; rendu();
+    verifie();
+    window.addEventListener('resize', verifie);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(verifie);
+    return demande;
   }
 
-  /* ---------- onglets ---------- */
-  function initOnglets(bloc, depart) {
-    var liste = $('[data-liste]', bloc), corps = $('[data-corps]', bloc), trait = $('.onglets-trait', bloc);
+  /* ---------- bascules (onglets) ----------
+     Le fond glisse sous le choix ; le contenu change par fondu croisé
+     pendant que la hauteur suit, au même ressort. */
+  function initBascule(bloc, depart) {
+    var liste = $('[data-liste]', bloc), corps = $('[data-corps]', bloc), fond = $('.bascule-fond', liste);
     var boutons = $$('[data-onglet]', liste);
     var panneaux = boutons.map(function (b) { return doc.getElementById(b.getAttribute('data-onglet')); });
-    var courant = -1;
+    var pastilles = $$('[data-mini] li', bloc);
+    var LIBELLE = { ok: 'OK', echec: 'Échec', partiel: 'Partiel' };
+    var courant = -1, enCours = [];
 
     liste.setAttribute('role', 'tablist');
     boutons.forEach(function (b, i) {
@@ -239,35 +271,60 @@
       panneaux[i].setAttribute('tabindex', '0');
     });
 
-    function placeTrait() {
+    function placeFond(sansAnim) {
       if (courant < 0) return;
-      var b = boutons[courant], retrait = courant === 0 ? 2 : 16;
-      trait.style.setProperty('--x', (b.offsetLeft + retrait) + 'px');
-      trait.style.setProperty('--w', (b.offsetWidth - retrait - 16) + 'px');
+      var b = boutons[courant];
+      if (sansAnim) fond.classList.add('net');
+      fond.style.setProperty('--x', b.offsetLeft + 'px');
+      fond.style.setProperty('--w', b.offsetWidth + 'px');
+      if (sansAnim) { void fond.offsetWidth; fond.classList.remove('net'); }
+    }
+    function chaine(p, anime) {
+      if (!pastilles.length) return;
+      var etats = (p.getAttribute('data-mini-etats') || '').split(' ');
+      pastilles.forEach(function (li, k) {
+        var e = etats[k];
+        if (!e || li.getAttribute('data-etat') === e) return;
+        li.setAttribute('data-etat', e);
+        $('span', li).textContent = LIBELLE[e] || e;
+        if (anime && li.animate) li.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' });
+      });
     }
     function choisit(i, anime, focus) {
       if (i === courant) return;
-      var avant = corps.offsetHeight, sens = i > courant ? 1 : -1;
+      var ancien = panneaux[courant], nouveau = panneaux[i], sens = i > courant ? 1 : -1;
+      var h0 = corps.offsetHeight;
+      enCours.forEach(function (a) { try { a.finish(); } catch (e) {} }); enCours = [];
+
       boutons.forEach(function (b, k) {
         b.setAttribute('aria-selected', String(k === i));
         b.setAttribute('tabindex', k === i ? '0' : '-1');
-        panneaux[k].hidden = k !== i;
       });
       courant = i;
-      placeTrait();
+      placeFond(!anime);
       if (focus) boutons[i].focus();
       if (liste.scrollWidth > liste.clientWidth) {
         liste.scrollTo({ left: boutons[i].offsetLeft - 24, behavior: calme() ? 'auto' : 'smooth' });
       }
-      if (!anime || calme() || !corps.animate) return;
-      // la hauteur glisse de l'ancien panneau au nouveau, le contenu entre du bon côté
-      var apres = corps.offsetHeight;
+      chaine(nouveau, anime && !calme());
+
+      if (!anime || calme() || !corps.animate || !ancien) {
+        panneaux.forEach(function (p, k) { p.hidden = k !== i; });
+        return;
+      }
+      // l'ancien et le nouveau partagent la même case de grille le temps du fondu
+      panneaux.forEach(function (p) { if (p !== ancien && p !== nouveau) p.hidden = true; });
+      ancien.hidden = true; nouveau.hidden = false;
+      var h1 = corps.offsetHeight;
+      ancien.hidden = false;
+      var courbe = ressort();
       corps.style.overflow = 'hidden';
-      var glisse = corps.animate([{ height: avant + 'px' }, { height: apres + 'px' }], { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' });
-      glisse.onfinish = glisse.oncancel = function () { corps.style.overflow = ''; };
-      var p = panneaux[i];
-      p.style.setProperty('--sens', sens);
-      p.classList.remove('entre'); void p.offsetWidth; p.classList.add('entre');
+      var hauteur = corps.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 640, easing: courbe });
+      var entree = nouveau.animate([{ opacity: 0, transform: 'translateX(' + (sens * 22) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 640, easing: courbe });
+      var sortie = ancien.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-sens * 16) + 'px)' }], { duration: 220, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+      enCours = [hauteur, entree, sortie];
+      sortie.onfinish = function () { if (panneaux[courant] !== ancien) ancien.hidden = true; sortie.cancel(); };
+      hauteur.onfinish = hauteur.oncancel = function () { corps.style.overflow = ''; };
     }
 
     boutons.forEach(function (b, i) {
@@ -284,14 +341,13 @@
       });
     });
     choisit(depart || 0, false, false);
-    window.addEventListener('resize', placeTrait);
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(placeTrait);
+    window.addEventListener('resize', function () { placeFond(true); });
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { placeFond(true); });
   }
 
   /* ---------- boutons « Copier » ---------- */
   function initCopie() {
     var annonce = $('#annonce-copie');
-
     function parSelection(texte) {
       var zone = doc.createElement('textarea');
       zone.value = texte; zone.setAttribute('readonly', '');
@@ -316,7 +372,6 @@
         bouton.classList.remove('fait'); libelle.textContent = 'Copier'; annonce.textContent = '';
       }, 2000);
     }
-
     $$('[data-copie]').forEach(function (bouton) {
       bouton.addEventListener('click', function () {
         var cible = $(bouton.getAttribute('data-copie'));
@@ -338,41 +393,6 @@
     });
   }
 
-  /* ---------- section « L'examen » : le fil se remplit au défilement ---------- */
-  function initExamen() {
-    var boite = $('.examen-boite');
-    if (!boite || calme()) return null;
-    var items = $$('.examen > li', boite), centres = [], hauteur = 0, dernier = -2;
-    boite.classList.add('suivi');
-
-    function mesure() {
-      var rayon = items[0].firstElementChild.offsetHeight / 2;
-      centres = items.map(function (li) { return li.offsetTop + rayon; });
-      hauteur = centres[centres.length - 1] - centres[0];
-      boite.style.setProperty('--h', hauteur + 'px');
-      dernier = -2;
-    }
-    function suit() {
-      if (!hauteur) return;
-      var repere = innerHeight * 0.62 - boite.getBoundingClientRect().top - centres[0];
-      var p = borne(repere / hauteur, 0, 1);
-      boite.style.setProperty('--p', p.toFixed(4));
-      boite.style.setProperty('--o', p > 0.002 && p < 0.998 ? 1 : 0);
-      var rang = -1;
-      centres.forEach(function (c, i) { if (c - centres[0] <= p * hauteur + 1 && repere >= 0) rang = i; });
-      if (rang === dernier) return;
-      dernier = rang;
-      items.forEach(function (li, i) {
-        li.classList.toggle('passe', i <= rang);
-        li.classList.toggle('actif', i === rang);
-      });
-    }
-    mesure();
-    window.addEventListener('resize', function () { mesure(); suit(); });
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { mesure(); suit(); });
-    return suit;
-  }
-
   /* ---------- impression : on déplie tout le temps d'imprimer ---------- */
   function initImpression() {
     var ouverts = [];
@@ -390,15 +410,13 @@
   function demarre() {
     initTheme();
     var os = initSysteme();
-
-    $$('[data-onglets]').forEach(function (bloc) {
-      initOnglets(bloc, bloc.getAttribute('data-onglets') === 'os' && os === 'mac' ? 1 : 0);
+    var surEntete = initEntete();
+    $$('[data-bascule]').forEach(function (bloc) {
+      initBascule(bloc, bloc.getAttribute('data-bascule') === 'os' && os === 'mac' ? 1 : 0);
     });
     initCopie();
     initImpression();
-    var surEntete = initEntete();
     var surExamen = initExamen();
-    initRejeu();
 
     var prevu = false;
     function auDefilement() {
@@ -410,22 +428,13 @@
       if (!prevu) { prevu = true; requestAnimationFrame(auDefilement); }
     }, { passive: true });
     auDefilement();
-
-    // le haut de page arrive une fois les polices prêtes (ou après 600 ms, pour ne pas attendre un fichier manquant)
-    var pret = function () {
-      requestAnimationFrame(function () { racine.classList.add('pret'); });
-      setTimeout(function () { racine.classList.add('pose'); }, 2400);   // on retire le filtre de mise au point une fois le titre net
-    };
-    if (doc.fonts && doc.fonts.ready) {
-      var parti = false, part = function () { if (!parti) { parti = true; pret(); } };
-      doc.fonts.ready.then(part); setTimeout(part, 600);
-    } else pret();
   }
 
   try { demarre(); }
   catch (e) {
     // en cas d'imprévu, on retombe sur la page sans script : tout est visible
     racine.className = '';
+    var ex = doc.getElementById('examen'); if (ex) ex.classList.remove('anime', 'allume');
     if (window.console) console.error(e);
   }
 })();

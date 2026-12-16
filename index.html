@@ -37,16 +37,11 @@
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
-	<symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
 	<symbol id="i-coche" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-	<symbol id="i-dl" viewBox="0 0 24 24"><path class="dl-f" d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 20h14"/></symbol>
+	<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 20h14"/></symbol>
 	<symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
 	<symbol id="i-lune" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></symbol>
-	<symbol id="i-rejouer" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4.2h4.2"/></symbol>
 	<symbol id="i-copie" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
-	<symbol id="i-pouls" viewBox="0 0 44 16"><path d="M0 8h13l3-6 5 12 4-9 2 3h17"/></symbol>
-	<symbol id="i-pouls-faible" viewBox="0 0 44 16"><path d="M0 8h15l3-3 4 6.5 3-5 2 1.5h17"/></symbol>
-	<symbol id="i-pouls-plat" viewBox="0 0 44 16"><path d="M0 8h44"/></symbol>
 </svg>
 
 <header class="entete">
@@ -54,9 +49,8 @@
 		<a class="marque" href="#haut"><img src="assets/images/icone-192.png" width="28" height="28" alt="">Docteur Connexion</a>
 		<nav class="nav" id="nav" aria-label="Sections de la page">
 			<ul>
-				<li><a href="#principe">Principe</a></li>
-				<li><a href="#examen">Examen</a></li>
-				<li><a href="#exemples">Exemples</a></li>
+				<li><a href="#examen">L’examen</a></li>
+				<li><a href="#issues">Les issues</a></li>
 				<li><a href="#installer">Installer</a></li>
 				<li><a href="#donnees">Données</a></li>
 				<li><a href="#etat">État</a></li>
@@ -75,565 +69,498 @@
 <main id="contenu">
 
 <section class="hero" id="haut" aria-labelledby="titre">
-	<div class="hero-grille" aria-hidden="true"></div>
 	<div class="boite">
-		<p class="surtitre mono">Version 2.8.0 · Windows 10 et 11 · macOS 11 et plus</p>
-		<h1 id="titre"><span class="h1-l h1-doute"><span>Il ne devine pas.</span></span> <span class="h1-l"><span>Il mesure.</span></span></h1>
+		<h1 id="titre">Un diagnostic de connexion qui ne devine pas.</h1>
 		<div class="hero-bas">
-			<p class="chapo">Docteur Connexion examine ta connexion Internet maillon par maillon (ton appareil, la box, Internet, l’annuaire des sites, la qualité) et ne rend un verdict que lorsqu’il a toutes ses preuves. Sinon, il te dit ce qui marche, ce qui est suspect et ce qui manque.</p>
+			<p class="chapo">Docteur Connexion examine ta connexion Internet maillon par maillon et ne rend un verdict que lorsqu’il a toutes ses preuves. Sinon, il te dit ce qui marche, ce qui est suspect et ce qui manque.</p>
 			<div class="hero-actions">
-				<a class="btn btn-plein btn-grand" id="dl-hero" href="telechargement/docteur-connexion-2.8.0.zip" download>
-					<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg><span data-os-texte>Télécharger pour Windows</span>
-				</a>
-				<p class="dl-meta mono" data-os-meta>zip · 7,2 Mo · version 2.8.0</p>
-				<p class="note-mobile" data-os-note hidden>Docteur Connexion s’installe sur un ordinateur Windows ou Mac.</p>
-				<a class="lien-fleche" data-os-lien href="#installer">Voir comment l’installer<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+				<a class="btn btn-plein btn-grand" id="dl-hero" href="telechargement/docteur-connexion-2.8.0.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg><span data-os-texte>Télécharger pour Windows</span></a>
+				<p class="hero-meta" data-os-meta>Version 2.8.0, pour Windows 10 et 11 et macOS 11 et plus. Zip de 7,2 Mo.</p>
+				<p class="hero-meta" data-os-note hidden>Docteur Connexion s’installe sur un ordinateur Windows ou Mac.</p>
+				<a class="lien" data-os-lien href="#installer">Voir comment l’installer</a>
 			</div>
 		</div>
+	</div>
+</section>
 
-		<div class="rejeu" id="rejeu" data-rejeu>
-			<div class="rejeu-tete">
-				<p class="rejeu-titre mono">Rejeu · scénario « DNS en panne »</p>
-				<span class="etq etq-simule">SIMULÉ</span>
-				<button class="btn btn-fil btn-petit" type="button" data-rejouer><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rejouer"/></svg>Rejouer</button>
-			</div>
-			<ol class="chaine" role="list">
-				<li class="maillon" data-cle="appareil" data-etat="ok">
-					<span class="m-fil" data-vers="ok" aria-hidden="true"><span class="m-trace"><i></i><svg class="pouls" viewBox="0 0 44 16"><use href="#i-pouls"/></svg><i></i></span><b class="m-tete"></b></span>
-					<span class="m-anneau" aria-hidden="true">01</span>
-					<strong class="m-nom">Ton appareil</strong>
-					<span class="m-etat">OK</span>
-					<span class="m-ligne">carte active · adresse IPv4 valide</span>
-				</li>
-				<li class="maillon" data-cle="box" data-etat="ok">
-					<span class="m-fil" data-vers="ok" aria-hidden="true"><span class="m-trace"><i></i><svg class="pouls" viewBox="0 0 44 16"><use href="#i-pouls"/></svg><i></i></span><b class="m-tete"></b></span>
-					<span class="m-anneau" aria-hidden="true">02</span>
-					<strong class="m-nom">La box</strong>
-					<span class="m-etat">OK</span>
-					<span class="m-ligne">joignable · répond au ping</span>
-				</li>
-				<li class="maillon" data-cle="internet" data-etat="ok">
-					<span class="m-fil" data-vers="echec" aria-hidden="true"><span class="m-trace"><i></i><svg class="pouls" viewBox="0 0 44 16"><use href="#i-pouls-plat"/></svg><i></i></span><b class="m-tete"></b></span>
-					<span class="m-anneau" aria-hidden="true">03</span>
-					<strong class="m-nom">Internet</strong>
-					<span class="m-etat">OK</span>
-					<span class="m-ligne">3 serveurs publics sur 3 joints par leur adresse</span>
-				</li>
-				<li class="maillon" data-cle="dns" data-etat="echec">
-					<span class="m-fil" data-vers="partiel" aria-hidden="true"><span class="m-trace"><i></i><svg class="pouls" viewBox="0 0 44 16"><use href="#i-pouls-faible"/></svg><i></i></span><b class="m-tete"></b></span>
-					<span class="m-anneau" aria-hidden="true">04</span>
-					<strong class="m-nom">Annuaire (DNS)</strong>
-					<span class="m-etat">ÉCHEC</span>
-					<span class="m-ligne">ton DNS ne répond pas · un DNS public répond</span>
-				</li>
-				<li class="maillon" data-cle="qualite" data-etat="partiel">
-					<span class="m-anneau" aria-hidden="true">05</span>
-					<strong class="m-nom">Qualité</strong>
-					<span class="m-etat">PARTIEL</span>
-					<span class="m-ligne">signal Wi-Fi −58 dBm (5 GHz) · débit non mesuré</span>
-				</li>
-			</ol>
-			<div class="rejeu-verdict">
-				<p class="v-statut mono" aria-hidden="true" data-statut></p>
-				<div class="v-feuille">
-				<p class="v-etq mono">VERDICT · CONFIANCE FORTE · 3 PREUVES SUR 3</p>
-				<p class="v-titre">Internet marche, mais l’annuaire des sites ne répond plus</p>
-				<ul class="v-preuves" role="list">
-					<li data-maillon="internet" data-fait="internet.ip_ok_nombre"><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Internet joint par adresse (3 serveurs sur 3)</li>
-					<li data-maillon="dns" data-fait="dns.systeme_ok"><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Ton DNS ne répond pas</li>
-					<li data-maillon="dns" data-fait="dns.public_ok"><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Un DNS public répond</li>
-				</ul>
-				<details class="repli repli-faits">
-					<summary>Faits bruts</summary>
-					<ul class="faits" role="list">
-						<li data-fait="iface.active"><code>iface.active = vrai</code></li>
-						<li data-fait="ip.ipv4_valide"><code>ip.ipv4_valide = vrai</code></li>
-						<li data-fait="ip.apipa"><code>ip.apipa = faux</code></li>
-						<li data-fait="passerelle.joignable"><code>passerelle.joignable = vrai</code></li>
-						<li data-fait="passerelle.ping_ok"><code>passerelle.ping_ok = vrai</code></li>
-						<li data-fait="internet.ip_ok_nombre"><code>internet.ip_ok_nombre = 3 / 3</code></li>
-						<li data-fait="dns.systeme_ok"><code>dns.systeme_ok = faux</code></li>
-						<li data-fait="dns.public_ok"><code>dns.public_ok = vrai</code></li>
-						<li data-fait="wifi.rssi_dbm"><code>wifi.rssi_dbm = −58</code></li>
-						<li data-fait="wifi.bande"><code>wifi.bande = 5 GHz</code></li>
-					</ul>
-				</details>
+<section class="examen" id="examen" aria-labelledby="t-examen">
+	<div class="scene" data-scene>
+		<div class="plateau">
+			<div class="boite">
+				<div class="moniteur">
+					<div class="mon-tete">
+						<h2 id="t-examen">Trois questions, puis cinq maillons</h2>
+						<p class="mon-source"><span class="etq etq-simule">Simulé</span>Rejeu du scénario « DNS en panne »</p>
+						<span class="mon-avance" data-avance aria-hidden="true"></span>
+					</div>
+
+					<div class="trace" aria-hidden="true">
+						<svg class="trace-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" focusable="false">
+							<defs>
+								<clipPath id="revele"><rect data-revele x="0" y="0" width="1000" height="120"/></clipPath>
+								<linearGradient id="g-lueur" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0" data-lueur>
+									<stop offset="0" stop-color="#fff" stop-opacity="0"/>
+									<stop offset="1" stop-color="#fff" stop-opacity="1"/>
+								</linearGradient>
+								<mask id="m-lueur" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="120"><rect x="0" y="0" width="1000" height="120" fill="url(#g-lueur)"/></mask>
+							</defs>
+							<path class="trace-fond" pathLength="1" d="M0,72 L100,72 L154,72 L162,67 L170,72 L188,72 L193,80 L199,20 L205,92 L210,72 L226,72 L236,63 L246,72 L300,72 L354,72 L362,67 L370,72 L388,72 L393,80 L399,20 L405,92 L410,72 L426,72 L436,63 L446,72 L500,72 L700,72 L754,72 L762,70.1 L770,72 L788,72 L793,75.04 L799,52.24 L805,79.6 L810,72 L826,72 L836,68.58 L846,72 L1000,72"/>
+							<g clip-path="url(#revele)">
+								<path class="trace-plein" d="M0,72 L100,72 M100,72 L154,72 L162,67 L170,72 L188,72 L193,80 L199,20 L205,92 L210,72 L226,72 L236,63 L246,72 L300,72 M300,72 L354,72 L362,67 L370,72 L388,72 L393,80 L399,20 L405,92 L410,72 L426,72 L436,63 L446,72 L500,72 M700,72 L754,72 L762,70.1 L770,72 L788,72 L793,75.04 L799,52.24 L805,79.6 L810,72 L826,72 L836,68.58 L846,72 L900,72 M900,72 L1000,72"/>
+								<path class="trace-perdu" d="M500,72 L700,72"/>
+								<path class="trace-lueur" mask="url(#m-lueur)" d="M0,72 L100,72 L154,72 L162,67 L170,72 L188,72 L193,80 L199,20 L205,92 L210,72 L226,72 L236,63 L246,72 L300,72 L354,72 L362,67 L370,72 L388,72 L393,80 L399,20 L405,92 L410,72 L426,72 L436,63 L446,72 L500,72 M700,72 L754,72 L762,70.1 L770,72 L788,72 L793,75.04 L799,52.24 L805,79.6 L810,72 L826,72 L836,68.58 L846,72 L1000,72"/>
+							</g>
+						</svg>
+						<span class="tete" data-tete></span>
+						<ol class="noeuds">
+							<li data-etat="ok" style="--x:10"><span class="anneau"><i></i></span><span class="n-nom">Ton appareil</span><span class="n-etat">OK</span></li>
+							<li data-etat="ok" style="--x:30"><span class="anneau"><i></i></span><span class="n-nom">La box</span><span class="n-etat">OK</span></li>
+							<li data-etat="ok" style="--x:50"><span class="anneau"><i></i></span><span class="n-nom">Internet</span><span class="n-etat">OK</span></li>
+							<li data-etat="echec" style="--x:70"><span class="anneau"><i></i></span><span class="n-nom">Annuaire (DNS)</span><span class="n-etat">Échec</span></li>
+							<li data-etat="partiel" style="--x:90"><span class="anneau"><i></i></span><span class="n-nom">Qualité</span><span class="n-etat">Partiel</span></li>
+						</ol>
+					</div>
+
+					<ol class="etapes-ex" data-etapes>
+						<li class="ex-intro">
+							<div class="ex-g">
+								<h3>D’abord trois questions</h3>
+							</div>
+							<div class="ex-d">
+								<p class="ex-texte">Qu’est-ce qui ne va pas, quand, et où. Tes réponses orientent les tests : « le soir », par exemple, déclenche une surveillance.</p>
+							</div>
+						</li>
+						<li data-etat="ok">
+							<div class="ex-g">
+								<h3>Ton appareil</h3>
+								<p class="ex-q">Est-il bien relié au réseau ?</p>
+							</div>
+							<div class="ex-d">
+								<p class="journal"><span class="j-etat">OK</span>carte active · adresse IPv4 valide</p>
+								<p class="ex-mesure">Carte réseau active, adresse IP reçue, carte prioritaire, horloge à l’heure, VPN ou proxy oublié.</p>
+							</div>
+						</li>
+						<li data-etat="ok">
+							<div class="ex-g">
+								<h3>La box</h3>
+								<p class="ex-q">Répond-elle, et laisse-t-elle passer le trafic ?</p>
+							</div>
+							<div class="ex-d">
+								<p class="journal"><span class="j-etat">OK</span>joignable · répond au ping</p>
+								<p class="ex-mesure">Box joignable, trafic acheminé, câble limité à 100 Mb/s. En partage de connexion, ce maillon devient ton téléphone.</p>
+							</div>
+						</li>
+						<li data-etat="ok">
+							<div class="ex-g">
+								<h3>Internet</h3>
+								<p class="ex-q">Le monde extérieur répond-il ?</p>
+							</div>
+							<div class="ex-d">
+								<p class="journal"><span class="j-etat">OK</span>3 serveurs publics sur 3 joints par leur adresse</p>
+								<p class="ex-mesure">Trois serveurs publics joints par leur adresse (Cloudflare, Google, Quad9), en IPv4 et en IPv6, et détection d’une page de connexion qui intercepte l’accès (portail captif).</p>
+							</div>
+						</li>
+						<li data-etat="echec">
+							<div class="ex-g">
+								<h3>L’annuaire des sites (DNS)</h3>
+								<p class="ex-q">Les noms de sites sont-ils traduits ?</p>
+							</div>
+							<div class="ex-d">
+								<p class="journal"><span class="j-etat">Échec</span>ton DNS ne répond pas · un DNS public répond</p>
+								<p class="ex-mesure">Le DNS traduit un nom (google.fr) en adresse chiffrée. L’appli interroge ton DNS, puis un DNS public, pour savoir lequel est en cause.</p>
+							</div>
+						</li>
+						<li data-etat="partiel">
+							<div class="ex-g">
+								<h3>La qualité</h3>
+								<p class="ex-q">Est-ce assez rapide et stable ?</p>
+							</div>
+							<div class="ex-d">
+								<p class="journal"><span class="j-etat">Partiel</span>signal Wi-Fi −58 dBm (5 GHz) · débit non mesuré</p>
+								<p class="ex-mesure">Débit comparé à ton offre, temps de réponse à vide et pendant un téléchargement (pour repérer le « bufferbloat », la file d’attente qui fait saccader les visios), signal Wi-Fi en dBm, canal et bande.</p>
+							</div>
+						</li>
+						<li class="ex-verdict" data-etat="echec">
+							<p class="v-etq">Verdict, confiance forte, 3 preuves sur 3</p>
+							<h3 class="v-titre">Internet marche, mais l’annuaire des sites ne répond plus</h3>
+							<ul class="preuves">
+								<li><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Internet joint par adresse (3 serveurs sur 3)</li>
+								<li><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Ton DNS ne répond pas</li>
+								<li><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Un DNS public répond</li>
+							</ul>
+							<details class="repli repli-faits">
+								<summary>Faits bruts</summary>
+								<ul class="faits">
+									<li><code>iface.active = vrai</code></li>
+									<li><code>ip.ipv4_valide = vrai</code></li>
+									<li><code>ip.apipa = faux</code></li>
+									<li><code>passerelle.joignable = vrai</code></li>
+									<li><code>passerelle.ping_ok = vrai</code></li>
+									<li><code>internet.ip_ok_nombre = 3 / 3</code></li>
+									<li><code>dns.systeme_ok = faux</code></li>
+									<li><code>dns.public_ok = vrai</code></li>
+									<li><code>wifi.rssi_dbm = −58</code></li>
+									<li><code>wifi.bande = 5 GHz</code></li>
+								</ul>
+							</details>
+						</li>
+					</ol>
 				</div>
 			</div>
-			<p class="vh" aria-live="polite" data-annonce data-texte="Verdict : Internet marche, mais l’annuaire des sites ne répond plus. Confiance forte, 3 preuves sur 3."></p>
 		</div>
+	</div>
+	<div class="boite">
 		<p class="legende">Ce n’est pas la capture d’un vrai diagnostic : c’est le rejeu d’un scénario du simulateur de l’appli, avec ses mesures et son verdict exacts.</p>
+		<p class="vh" aria-live="polite" data-annonce data-texte="Verdict : Internet marche, mais l’annuaire des sites ne répond plus. Confiance forte, 3 preuves sur 3."></p>
 	</div>
 </section>
 
-<section class="sec" id="principe" aria-labelledby="t-principe">
+<section class="sec" id="issues" aria-labelledby="t-issues">
 	<div class="boite">
-		<header class="sec-tete">
-			<p class="sec-num"><span>01</span> — Le principe</p>
-			<h2 id="t-principe">Pas de verdict sans preuve</h2>
-		</header>
-		<div class="sec-corps">
-			<p class="intro">Un débit ne dit pas pourquoi ça coince. Docteur Connexion cherche la cause, et s’interdit de la deviner.</p>
-			<ol class="points" role="list">
-				<li>
-					<h3>Du plus proche au plus loin.</h3>
-					<p>Une panne proche explique souvent tout ce qui suit.</p>
-				</li>
-				<li>
-					<h3>Toutes les preuves, ou pas de verdict.</h3>
-					<p>Chaque verdict a ses conditions. S’il en manque une seule, la cause reste une piste : elle ne devient jamais une conclusion.</p>
-				</li>
-				<li>
-					<h3>« Je ne sais pas » est une réponse.</h3>
-					<p>Quand aucune cause n’est prouvée, il le dit, et liste ce qui fonctionne, ce qui reste suspect et ce qui n’a pas pu être mesuré.</p>
-				</li>
-			</ol>
-		</div>
-	</div>
-</section>
+		<h2 id="t-issues">Trois issues possibles</h2>
+		<p class="intro">Chaque verdict a ses conditions. S’il en manque une seule, la cause reste une piste : elle ne devient jamais une conclusion.</p>
 
-<section class="sec" id="examen" aria-labelledby="t-examen">
-	<div class="boite">
-		<header class="sec-tete">
-			<p class="sec-num"><span>02</span> — L’examen</p>
-			<h2 id="t-examen">Trois questions, puis cinq maillons</h2>
-		</header>
-		<div class="sec-corps">
-			<p class="intro">D’abord trois questions : qu’est-ce qui ne va pas, quand, et où. Tes réponses orientent les tests : « le soir », par exemple, déclenche une surveillance.</p>
-			<div class="examen-boite">
-				<span class="examen-plein" aria-hidden="true"></span>
-				<span class="examen-tete" aria-hidden="true"><svg class="pouls" viewBox="0 0 44 16"><use href="#i-pouls"/></svg></span>
-				<ol class="examen" role="list">
-					<li>
-						<span class="ex-anneau" aria-hidden="true">01</span>
-						<div>
-							<h3>Ton appareil</h3>
-							<p class="ex-q">Est-il bien relié au réseau ?</p>
-							<p>Carte réseau active, adresse IP reçue, carte prioritaire, horloge à l’heure, VPN ou proxy oublié.</p>
-						</div>
-					</li>
-					<li>
-						<span class="ex-anneau" aria-hidden="true">02</span>
-						<div>
-							<h3>La box</h3>
-							<p class="ex-q">Répond-elle, et laisse-t-elle passer le trafic ?</p>
-							<p>Box joignable, trafic acheminé, câble limité à 100 Mb/s. En partage de connexion, ce maillon devient ton téléphone.</p>
-						</div>
-					</li>
-					<li>
-						<span class="ex-anneau" aria-hidden="true">03</span>
-						<div>
-							<h3>Internet</h3>
-							<p class="ex-q">Le monde extérieur répond-il ?</p>
-							<p>Trois serveurs publics joints par leur adresse (Cloudflare, Google, Quad9), en IPv4 et en IPv6, et détection d’une page de connexion qui intercepte l’accès (portail captif).</p>
-						</div>
-					</li>
-					<li>
-						<span class="ex-anneau" aria-hidden="true">04</span>
-						<div>
-							<h3>L’annuaire des sites (DNS)</h3>
-							<p class="ex-q">Les noms de sites sont-ils traduits ?</p>
-							<p>Le DNS traduit un nom (google.fr) en adresse chiffrée. L’appli interroge ton DNS, puis un DNS public, pour savoir lequel est en cause.</p>
-						</div>
-					</li>
-					<li>
-						<span class="ex-anneau" aria-hidden="true">05</span>
-						<div>
-							<h3>La qualité</h3>
-							<p class="ex-q">Est-ce assez rapide et stable ?</p>
-							<p>Débit comparé à ton offre, temps de réponse à vide et pendant un téléchargement (pour repérer le « bufferbloat », la file d’attente qui fait saccader les visios), signal Wi-Fi en dBm, canal et bande.</p>
-						</div>
-					</li>
-				</ol>
+		<div class="bascule" data-bascule>
+			<div class="bascule-liste" data-liste aria-labelledby="t-issues">
+				<button type="button" data-onglet="issue-prouve">Verdict prouvé</button>
+				<button type="button" data-onglet="issue-cause">Cause non trouvée</button>
+				<button type="button" data-onglet="issue-bilan">Tout va bien, avec réserves</button>
+				<span class="bascule-fond" aria-hidden="true"></span>
 			</div>
-		</div>
-	</div>
-</section>
 
-<section class="sec" id="exemples" aria-labelledby="t-exemples">
-	<div class="boite">
-		<header class="sec-tete">
-			<p class="sec-num"><span>03</span> — Exemples</p>
-			<h2 id="t-exemples">Trois issues possibles</h2>
-		</header>
-		<div class="sec-corps">
-			<div class="onglets" data-onglets>
-				<div class="onglets-liste" data-liste aria-labelledby="t-exemples">
-					<button type="button" data-onglet="ex-prouve">Verdict prouvé</button>
-					<button type="button" data-onglet="ex-cause">Cause non trouvée</button>
-					<button type="button" data-onglet="ex-bilan">Tout va bien, avec réserves</button>
-					<span class="onglets-trait" aria-hidden="true"></span>
-				</div>
-				<div class="onglets-corps" data-corps>
+			<div class="fenetre">
+				<div class="fen-barre" aria-hidden="true"><img src="assets/images/icone-192.png" width="16" height="16" alt="">Docteur Connexion</div>
+				<ul class="mini-chaine mini-partagee" data-mini aria-hidden="true">
+					<li data-etat="ok">Ton appareil <span>OK</span></li>
+					<li data-etat="ok">La box <span>OK</span></li>
+					<li data-etat="ok">Internet <span>OK</span></li>
+					<li data-etat="echec">Annuaire (DNS) <span>Échec</span></li>
+					<li data-etat="partiel">Qualité <span>Partiel</span></li>
+				</ul>
+				<div class="fen-corps" data-corps>
 
-					<div class="panneau" id="ex-prouve">
+					<div class="panneau" id="issue-prouve" data-mini-etats="ok ok ok echec partiel">
 						<p class="panneau-titre">Verdict prouvé</p>
-						<p class="panneau-source"><span class="etq etq-simule">SIMULÉ</span><span class="mono">scénario « DNS en panne »</span></p>
-						<div class="fenetre">
-							<div class="fen-barre" aria-hidden="true"><img src="assets/images/icone-192.png" width="16" height="16" alt="">Docteur Connexion</div>
-							<div class="fen-corps">
-								<ul class="mini-chaine" role="list">
-									<li data-etat="ok">Ton appareil <span>OK</span></li>
-									<li data-etat="ok">La box <span>OK</span></li>
-									<li data-etat="ok">Internet <span>OK</span></li>
-									<li data-etat="echec">Annuaire (DNS) <span>ÉCHEC</span></li>
-									<li data-etat="partiel">Qualité <span>PARTIEL</span></li>
-								</ul>
-								<div class="ecran" data-etat="echec">
-									<p class="ecran-badge"><span class="badge">confiance forte</span></p>
-									<h3>Internet marche, mais l’annuaire des sites ne répond plus</h3>
-									<p class="ecran-texte">Pour ouvrir un site, ton appareil demande à un « annuaire » (le DNS) l’adresse qui correspond au nom. Celui de ta box ou de ton opérateur ne répond plus, alors qu’un annuaire public répond.</p>
-									<h4>Preuves <span class="mono">3 sur 3</span></h4>
-									<ul class="preuves" role="list">
-										<li><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Internet joint par adresse (3 serveurs sur 3)</li>
-										<li><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Ton DNS ne répond pas</li>
-										<li><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg>Un DNS public répond</li>
-									</ul>
-									<h4>Que faire</h4>
-									<ol class="a-faire" role="list">
-										<li>Redémarre ta box, puis relance le diagnostic.</li>
-										<li>Si tu as un VPN ou un antivirus avec « protection web », coupe-le quelques minutes pour tester.</li>
-									</ol>
-									<p class="encadre encadre-fin"><strong>Correction automatique : non proposée.</strong> Une de ses conditions de sécurité n’est pas prouvée (présence d’un VPN : inconnue). Même pour se corriger, l’appli exige des preuves.</p>
-								</div>
-							</div>
+						<ul class="mini-chaine mini-propre">
+							<li data-etat="ok">Ton appareil <span>OK</span></li>
+							<li data-etat="ok">La box <span>OK</span></li>
+							<li data-etat="ok">Internet <span>OK</span></li>
+							<li data-etat="echec">Annuaire (DNS) <span>Échec</span></li>
+							<li data-etat="partiel">Qualité <span>Partiel</span></li>
+						</ul>
+						<div class="ecran" data-etat="echec">
+							<p class="ecran-source"><span class="etq etq-simule">Simulé</span>scénario « DNS en panne »</p>
+							<p class="ecran-badge"><span class="badge">confiance forte</span></p>
+							<h3>Internet marche, mais l’annuaire des sites ne répond plus</h3>
+							<p class="ecran-texte">Pour ouvrir un site, ton appareil demande à un « annuaire » (le DNS) l’adresse qui correspond au nom. Celui de ta box ou de ton opérateur ne répond plus, alors qu’un annuaire public répond.</p>
+							<h4>Que faire</h4>
+							<ol class="a-faire">
+								<li>Redémarre ta box, puis relance le diagnostic.</li>
+								<li>Si tu as un VPN ou un antivirus avec « protection web », coupe-le quelques minutes pour tester.</li>
+							</ol>
+							<p class="encadre-fin"><strong>Correction automatique : non proposée.</strong> Une de ses conditions de sécurité n’est pas prouvée (présence d’un VPN : inconnue). Même pour se corriger, l’appli exige des preuves.</p>
 						</div>
 					</div>
 
-					<div class="panneau" id="ex-cause">
+					<div class="panneau" id="issue-cause" data-mini-etats="ok ok ok ok echec">
 						<p class="panneau-titre">Cause non trouvée</p>
-						<p class="panneau-source"><span class="etq etq-simule">SIMULÉ</span><span class="mono">scénario « Lent, bufferbloat »</span></p>
-						<div class="fenetre">
-							<div class="fen-barre" aria-hidden="true"><img src="assets/images/icone-192.png" width="16" height="16" alt="">Docteur Connexion</div>
-							<div class="fen-corps">
-								<ul class="mini-chaine" role="list">
-									<li data-etat="ok">Ton appareil <span>OK</span></li>
-									<li data-etat="ok">La box <span>OK</span></li>
-									<li data-etat="ok">Internet <span>OK</span></li>
-									<li data-etat="ok">Annuaire (DNS) <span>OK</span></li>
-									<li data-etat="echec">Qualité <span>ÉCHEC</span></li>
-								</ul>
-								<div class="ecran" data-etat="partiel">
-									<blockquote class="ecran-message"><p>« Je sais où ça coince : la qualité (débit, latence, Wi-Fi). Aucune cause n’est encore prouvée à elle seule. Vérifie les causes ci-dessous dans l’ordre : la plus fréquente d’abord. »</p></blockquote>
-									<table role="table" class="tableau tableau-dims">
-										<caption>Ce qui a été évalué</caption>
-										<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Dimension</th><th scope="col" role="columnheader">État</th><th scope="col" role="columnheader">Raison</th></tr></thead>
-										<tbody role="rowgroup">
-											<tr role="row"><th scope="row" role="rowheader">Latence sous charge</th><td role="cell" data-etat="echec"><span class="dim">dégradée</span></td><td role="cell">la latence monte fortement pendant le téléchargement</td></tr>
-											<tr role="row"><th scope="row" role="rowheader">Débit</th><td role="cell" data-etat="partiel"><span class="dim">partielle</span></td><td role="cell">débit mesuré, mais aucune référence (offre non renseignée) : performance relative non déterminable</td></tr>
-											<tr role="row"><th scope="row" role="rowheader">Signal Wi-Fi</th><td role="cell" data-etat="ok"><span class="dim">conforme</span></td><td role="cell">signal suffisant (ne dit rien de l’encombrement ni de la capacité du Wi-Fi)</td></tr>
-											<tr role="row"><th scope="row" role="rowheader">Occupation du Wi-Fi</th><td role="cell" data-etat="inconnu"><span class="dim">inconnue</span></td><td role="cell">balayage Wi-Fi non fait : interférences non évaluables (ce n’est pas une absence d’interférences)</td></tr>
-										</tbody>
-									</table>
-								</div>
-							</div>
+						<ul class="mini-chaine mini-propre">
+							<li data-etat="ok">Ton appareil <span>OK</span></li>
+							<li data-etat="ok">La box <span>OK</span></li>
+							<li data-etat="ok">Internet <span>OK</span></li>
+							<li data-etat="ok">Annuaire (DNS) <span>OK</span></li>
+							<li data-etat="echec">Qualité <span>Échec</span></li>
+						</ul>
+						<div class="ecran" data-etat="partiel">
+							<p class="ecran-source"><span class="etq etq-simule">Simulé</span>scénario « Lent, bufferbloat »</p>
+							<blockquote class="ecran-message"><p>« Je sais où ça coince : la qualité (débit, latence, Wi-Fi). Aucune cause n’est encore prouvée à elle seule. Vérifie les causes ci-dessous dans l’ordre : la plus fréquente d’abord. »</p></blockquote>
+							<ul class="dims">
+								<li data-etat="echec"><span class="d-nom">Latence sous charge</span><span class="d-etat">dégradée</span><span class="d-raison">la latence monte fortement pendant le téléchargement</span></li>
+								<li data-etat="partiel"><span class="d-nom">Débit</span><span class="d-etat">partielle</span><span class="d-raison">débit mesuré, mais aucune référence (offre non renseignée) : performance relative non déterminable</span></li>
+								<li data-etat="ok"><span class="d-nom">Signal Wi-Fi</span><span class="d-etat">conforme</span><span class="d-raison">signal suffisant (ne dit rien de l’encombrement ni de la capacité du Wi-Fi)</span></li>
+								<li data-etat="inconnu"><span class="d-nom">Occupation du Wi-Fi</span><span class="d-etat">inconnue</span><span class="d-raison">balayage Wi-Fi non fait : interférences non évaluables (ce n’est pas une absence d’interférences)</span></li>
+							</ul>
+							<p class="note-site">Il a trouvé où ça coince, pas encore pourquoi. Il ne transforme pas un soupçon en verdict.</p>
 						</div>
-						<p class="note-site">Il a trouvé où ça coince, pas encore pourquoi. Il ne transforme pas un soupçon en verdict.</p>
 					</div>
 
-					<div class="panneau" id="ex-bilan">
+					<div class="panneau" id="issue-bilan" data-mini-etats="ok ok ok ok partiel">
 						<p class="panneau-titre">Tout va bien, avec réserves</p>
-						<p class="panneau-source"><span class="etq etq-simule">SIMULÉ</span><span class="mono">exemple « bilan »</span></p>
-						<div class="fenetre">
-							<div class="fen-barre" aria-hidden="true"><img src="assets/images/icone-192.png" width="16" height="16" alt="">Docteur Connexion</div>
-							<div class="fen-corps">
-								<ul class="mini-chaine" role="list">
-									<li data-etat="ok">Ton appareil <span>OK</span></li>
-									<li data-etat="ok">La box <span>OK</span></li>
-									<li data-etat="ok">Internet <span>OK</span></li>
-									<li data-etat="ok">Annuaire (DNS) <span>OK</span></li>
-									<li data-etat="partiel">Qualité <span>PARTIEL</span></li>
-								</ul>
-								<div class="ecran" data-etat="ok">
-									<blockquote class="ecran-message"><p>« Ta connexion fonctionne et aucune anomalie n’a été détectée parmi les éléments évalués. Certaines dimensions de performance restent à vérifier : le débit, la latence sous charge. »</p></blockquote>
-									<table role="table" class="tableau tableau-dims">
-										<caption>Ce qui a été évalué</caption>
-										<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Dimension</th><th scope="col" role="columnheader">État</th><th scope="col" role="columnheader">Raison</th></tr></thead>
-										<tbody role="rowgroup">
-											<tr role="row"><th scope="row" role="rowheader">Débit</th><td role="cell" data-etat="partiel"><span class="dim">partielle</span></td><td role="cell">débit mesuré, mais aucune référence (offre non renseignée)</td></tr>
-											<tr role="row"><th scope="row" role="rowheader">Latence sous charge</th><td role="cell" data-etat="partiel"><span class="dim">partielle</span></td><td role="cell">faible hausse, mais rien ne prouve que le test a chargé la connexion : une file d’attente (bufferbloat) n’est pas exclue</td></tr>
-											<tr role="row"><th scope="row" role="rowheader">Signal Wi-Fi</th><td role="cell" data-etat="ok"><span class="dim">conforme</span></td><td role="cell">signal suffisant</td></tr>
-										</tbody>
-									</table>
-								</div>
-							</div>
+						<ul class="mini-chaine mini-propre">
+							<li data-etat="ok">Ton appareil <span>OK</span></li>
+							<li data-etat="ok">La box <span>OK</span></li>
+							<li data-etat="ok">Internet <span>OK</span></li>
+							<li data-etat="ok">Annuaire (DNS) <span>OK</span></li>
+							<li data-etat="partiel">Qualité <span>Partiel</span></li>
+						</ul>
+						<div class="ecran" data-etat="ok">
+							<p class="ecran-source"><span class="etq etq-simule">Simulé</span>exemple « bilan »</p>
+							<blockquote class="ecran-message"><p>« Ta connexion fonctionne et aucune anomalie n’a été détectée parmi les éléments évalués. Certaines dimensions de performance restent à vérifier : le débit, la latence sous charge. »</p></blockquote>
+							<ul class="dims">
+								<li data-etat="partiel"><span class="d-nom">Débit</span><span class="d-etat">partielle</span><span class="d-raison">débit mesuré, mais aucune référence (offre non renseignée)</span></li>
+								<li data-etat="partiel"><span class="d-nom">Latence sous charge</span><span class="d-etat">partielle</span><span class="d-raison">faible hausse, mais rien ne prouve que le test a chargé la connexion : une file d’attente (bufferbloat) n’est pas exclue</span></li>
+								<li data-etat="ok"><span class="d-nom">Signal Wi-Fi</span><span class="d-etat">conforme</span><span class="d-raison">signal suffisant</span></li>
+							</ul>
+							<p class="note-site">Même quand tout va bien, il précise ce qu’il n’a pas pu vérifier.</p>
 						</div>
-						<p class="note-site">Même quand tout va bien, il précise ce qu’il n’a pas pu vérifier.</p>
 					</div>
 
 				</div>
 			</div>
-			<p class="legende">Reconstitutions de l’écran de l’appli à partir des exports de son simulateur. Les textes de l’appli sont reproduits tels quels.</p>
 		</div>
+		<p class="legende">Reconstitutions de l’écran de l’appli à partir des exports de son simulateur. Les textes de l’appli sont reproduits tels quels.</p>
 	</div>
 </section>
 
-<section class="sec" id="apres" aria-labelledby="t-apres">
+<section class="sec" id="suite" aria-labelledby="t-suite">
 	<div class="boite">
-		<header class="sec-tete">
-			<p class="sec-num"><span>04</span> — Après le verdict</p>
-			<h2 id="t-apres">Ce qu’il fait ensuite</h2>
-		</header>
-		<div class="sec-corps">
-			<ul class="suite" role="list">
-				<li><strong>Corriger pour moi.</strong> Seulement les réglages de ton ordinateur (DNS, cache DNS, adresse IP, proxy, heure), jamais la box. Avec ton accord, noté dans un journal, annulable. Proposé seulement si ses conditions de sécurité sont mesurées.</li>
-				<li><strong>Me guider, m’expliquer.</strong> Les étapes pas à pas, ou le pourquoi en mots simples. Un mode Pro donne les explications techniques.</li>
-				<li><strong>Appeler l’opérateur.</strong> Le bon numéro, les horaires, et un texte prêt à lire, rempli avec tes mesures.</li>
-				<li><strong>Dossier de preuve.</strong> Un rapport PDF de tes mesures, rangé dans Documents › Docteur Connexion › Rapports.</li>
-				<li><strong>Le test près de la box.</strong> Mesurer le débit près de la box puis là où tu es oriente vers le Wi-Fi ou vers la ligne.</li>
-				<li><strong>Surveillance.</strong> Une mesure par minute tant que l’appli est ouverte : coupures horodatées, heures les plus touchées, soirs dégradés.</li>
-				<li><strong>Partage de connexion.</strong> Il reconnaît quand l’ordinateur passe par ton téléphone et adapte tout le diagnostic, sans accuser la box.</li>
-				<li><strong>Carte Wi-Fi.</strong> Promène-toi avec l’ordinateur et clique là où tu es sur le plan : le signal est mesuré point par point ; la couverture entre les points est estimée, et affichée comme telle.</li>
-			</ul>
-			<details class="repli repli-large">
-				<summary>Les 27 verdicts qu’il sait prouver</summary>
-				<div class="verdicts">
-					<section>
-						<h3>Ton appareil et le réseau local</h3>
-						<ul role="list">
-							<li>Ton appareil n’a pas reçu d’adresse IPv4 de la box</li>
-							<li>Ton lien câble est limité à 100 Mb/s : il bride ton abonnement</li>
-							<li>Ton ordinateur passe par la mauvaise carte réseau</li>
-							<li>Un VPN ou un proxy oublié bloque ta connexion</li>
-							<li>L’horloge de ton appareil est décalée de plus d’une heure</li>
-						</ul>
-					</section>
-					<section>
-						<h3>La box et Internet</h3>
-						<ul role="list">
-							<li>Ta box ne répond plus</li>
-							<li>Une page intercepte l’accès à Internet : probablement un portail de connexion</li>
-							<li>Internet ne répond plus au-delà de ta box (vu depuis cet appareil)</li>
-							<li>Internet marche, mais l’annuaire des sites ne répond plus</li>
-							<li>Ce site ne répond pas depuis ta connexion</li>
-						</ul>
-					</section>
-					<section>
-						<h3>Le Wi-Fi</h3>
-						<ul role="list">
-							<li>Le signal Wi-Fi est trop faible là où tu es</li>
-							<li>Beaucoup de réseaux voisins partagent ton canal Wi-Fi : il est peut-être encombré</li>
-							<li>Ton réseau 5 GHz est bien reçu ici : il serait probablement plus rapide</li>
-							<li>Ta box utilise de vieux réglages Wi-Fi qui la brident</li>
-							<li>Ça bouchonne entre ton appareil et la box</li>
-							<li>Ton Wi-Fi est trop lent pour ton abonnement</li>
-						</ul>
-					</section>
-					<section>
-						<h3>Débit et temps de réponse</h3>
-						<ul role="list">
-							<li>Cet appareil télécharge autre chose en même temps</li>
-							<li>Le ralentissement semble venir d’après la box</li>
-							<li>Ta connexion « fait la queue » quand elle est chargée</li>
-							<li>Ton débit chute tous les soirs : le réseau de l’opérateur est suspecté</li>
-							<li>Un autre appareil utilise presque toute ta connexion <em>— inactif pour l’instant : il faudrait lire la box</em></li>
-						</ul>
-					</section>
-					<section>
-						<h3>Le partage de connexion</h3>
-						<ul role="list">
-							<li>Ton ordinateur ne communique plus avec ton téléphone</li>
-							<li>Ton téléphone n’arrive plus à aller sur Internet</li>
-							<li>Ton débit mobile semble bridé (forfait épuisé ?)</li>
-							<li>Ton téléphone capte mal le réseau mobile ici</li>
-							<li>Le Wi-Fi entre ton ordinateur et ton téléphone est faible</li>
-							<li>Le Wi-Fi entre ton téléphone et ton PC est encombré</li>
-						</ul>
-					</section>
-				</div>
-			</details>
-		</div>
+		<h2 id="t-suite">Ce qu’il fait ensuite</h2>
+		<ul class="suite">
+			<li><h3>Corriger pour moi</h3><p>Seulement les réglages de ton ordinateur (DNS, cache DNS, adresse IP, proxy, heure), jamais la box. Avec ton accord, noté dans un journal, annulable. Proposé seulement si ses conditions de sécurité sont mesurées.</p></li>
+			<li><h3>Me guider, m’expliquer</h3><p>Les étapes pas à pas, ou le pourquoi en mots simples. Un mode Pro donne les explications techniques.</p></li>
+			<li><h3>Appeler l’opérateur</h3><p>Le bon numéro, les horaires, et un texte prêt à lire, rempli avec tes mesures.</p></li>
+			<li><h3>Dossier de preuve</h3><p>Un rapport PDF de tes mesures, rangé dans Documents › Docteur Connexion › Rapports.</p></li>
+			<li><h3>Le test près de la box</h3><p>Mesurer le débit près de la box puis là où tu es oriente vers le Wi-Fi ou vers la ligne.</p></li>
+			<li><h3>Surveillance</h3><p>Une mesure par minute tant que l’appli est ouverte : coupures horodatées, heures les plus touchées, soirs dégradés.</p></li>
+			<li><h3>Partage de connexion</h3><p>Il reconnaît quand l’ordinateur passe par ton téléphone et adapte tout le diagnostic, sans accuser la box.</p></li>
+			<li><h3>Carte Wi-Fi</h3><p>Promène-toi avec l’ordinateur et clique là où tu es sur le plan : le signal est mesuré point par point ; la couverture entre les points est estimée, et affichée comme telle.</p></li>
+		</ul>
+		<details class="repli repli-large">
+			<summary>Les 27 verdicts qu’il sait prouver</summary>
+			<div class="verdicts">
+				<section>
+					<h3>Ton appareil et le réseau local</h3>
+					<ul>
+						<li>Ton appareil n’a pas reçu d’adresse IPv4 de la box</li>
+						<li>Ton lien câble est limité à 100 Mb/s : il bride ton abonnement</li>
+						<li>Ton ordinateur passe par la mauvaise carte réseau</li>
+						<li>Un VPN ou un proxy oublié bloque ta connexion</li>
+						<li>L’horloge de ton appareil est décalée de plus d’une heure</li>
+					</ul>
+				</section>
+				<section>
+					<h3>La box et Internet</h3>
+					<ul>
+						<li>Ta box ne répond plus</li>
+						<li>Une page intercepte l’accès à Internet : probablement un portail de connexion</li>
+						<li>Internet ne répond plus au-delà de ta box (vu depuis cet appareil)</li>
+						<li>Internet marche, mais l’annuaire des sites ne répond plus</li>
+						<li>Ce site ne répond pas depuis ta connexion</li>
+					</ul>
+				</section>
+				<section>
+					<h3>Le Wi-Fi</h3>
+					<ul>
+						<li>Le signal Wi-Fi est trop faible là où tu es</li>
+						<li>Beaucoup de réseaux voisins partagent ton canal Wi-Fi : il est peut-être encombré</li>
+						<li>Ton réseau 5 GHz est bien reçu ici : il serait probablement plus rapide</li>
+						<li>Ta box utilise de vieux réglages Wi-Fi qui la brident</li>
+						<li>Ça bouchonne entre ton appareil et la box</li>
+						<li>Ton Wi-Fi est trop lent pour ton abonnement</li>
+					</ul>
+				</section>
+				<section>
+					<h3>Débit et temps de réponse</h3>
+					<ul>
+						<li>Cet appareil télécharge autre chose en même temps</li>
+						<li>Le ralentissement semble venir d’après la box</li>
+						<li>Ta connexion « fait la queue » quand elle est chargée</li>
+						<li>Ton débit chute tous les soirs : le réseau de l’opérateur est suspecté</li>
+						<li>Un autre appareil utilise presque toute ta connexion <em>— inactif pour l’instant : il faudrait lire la box</em></li>
+					</ul>
+				</section>
+				<section>
+					<h3>Le partage de connexion</h3>
+					<ul>
+						<li>Ton ordinateur ne communique plus avec ton téléphone</li>
+						<li>Ton téléphone n’arrive plus à aller sur Internet</li>
+						<li>Ton débit mobile semble bridé (forfait épuisé ?)</li>
+						<li>Ton téléphone capte mal le réseau mobile ici</li>
+						<li>Le Wi-Fi entre ton ordinateur et ton téléphone est faible</li>
+						<li>Le Wi-Fi entre ton téléphone et ton PC est encombré</li>
+					</ul>
+				</section>
+			</div>
+		</details>
 	</div>
 </section>
 
 <section class="sec" id="installer" aria-labelledby="t-installer">
 	<div class="boite">
-		<header class="sec-tete">
-			<p class="sec-num"><span>05</span> — Installer</p>
-			<h2 id="t-installer">Installer Docteur Connexion</h2>
-		</header>
-		<div class="sec-corps">
+		<h2 id="t-installer">Installer Docteur Connexion</h2>
 
-			<div class="dl-carte">
-				<div class="dl-fichier">
-					<div>
-						<p class="dl-nom mono">docteur-connexion-2.8.0.zip</p>
-						<p class="dl-infos mono">7,2 Mo · version 2.8.0 · règles 1.10.0</p>
-					</div>
-					<a class="btn btn-plein" href="telechargement/docteur-connexion-2.8.0.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg>Télécharger le zip</a>
+		<div class="dl">
+			<div class="dl-ligne">
+				<div>
+					<p class="dl-nom">docteur-connexion-2.8.0.zip</p>
+					<p class="dl-infos">7,2 Mo · version 2.8.0 · règles 1.10.0</p>
 				</div>
-				<div class="dl-empreinte">
-					<div class="sha-ligne">
-						<p class="sha-etq mono" id="sha-etq">SHA-256</p>
-						<button class="copier" type="button" data-copie="#sha" aria-describedby="sha-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button>
-					</div>
-					<p class="sha mono" id="sha" data-valeur="4DE978F778E614D460D925956EA27833FBFC0AEF6EC5BCF853A739A110F57E66"><span>4DE978F7</span><span>78E614D4</span><span>60D92595</span><span>6EA27833</span><span>FBFC0AEF</span><span>6EC5BCF8</span><span>53A739A1</span><span>10F57E66</span></p>
-					<p class="sha-texte">L’empreinte SHA-256 est l’identité du fichier : un seul octet modifié, et elle change complètement. Compare-la avant d’installer (majuscules ou minuscules, peu importe).</p>
-					<details class="repli repli-cmd">
-						<summary>Comparer l’empreinte sur ton ordinateur</summary>
-						<div class="cmds">
-					<div class="cmd">
-						<div class="cmd-tete"><p class="cmd-etq" id="cmd-win-etq">Windows (PowerShell)</p><button class="copier" type="button" data-copie="#cmd-win" aria-describedby="cmd-win-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button></div>
-						<pre tabindex="0" aria-labelledby="cmd-win-etq"><code id="cmd-win">Get-FileHash "$env:USERPROFILE\Downloads\docteur-connexion-2.8.0.zip" -Algorithm SHA256</code></pre>
-					</div>
-					<div class="cmd">
-						<div class="cmd-tete"><p class="cmd-etq" id="cmd-mac-etq">Mac (Terminal)</p><button class="copier" type="button" data-copie="#cmd-mac" aria-describedby="cmd-mac-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button></div>
-						<pre tabindex="0" aria-labelledby="cmd-mac-etq"><code id="cmd-mac">shasum -a 256 ~/Downloads/docteur-connexion-2.8.0.zip</code></pre>
-					</div>
-						</div>
-					</details>
-					<details class="repli">
-						<summary>Ce que l’empreinte prouve, et ce qu’elle ne prouve pas</summary>
-						<p>Elle prouve que ton fichier est identique à celui publié ici : rien n’a été abîmé ni modifié pendant le téléchargement. Elle ne prouve pas qui l’a publié : quelqu’un qui modifierait le fichier pourrait aussi modifier cette page. Elle protège donc d’un téléchargement corrompu, pas d’un site piraté.</p>
-					</details>
-				</div>
+				<a class="btn btn-plein" href="telechargement/docteur-connexion-2.8.0.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg>Télécharger le zip</a>
 			</div>
-
-			<div class="onglets onglets-os" data-onglets="os">
-				<div class="onglets-liste" data-liste aria-label="Windows ou Mac">
-					<button type="button" data-onglet="os-windows">Windows</button>
-					<button type="button" data-onglet="os-mac">Mac</button>
-					<span class="onglets-trait" aria-hidden="true"></span>
+			<div class="sha-bloc">
+				<div class="sha-ligne">
+					<p class="sha-etq" id="sha-etq">Empreinte SHA-256</p>
+					<button class="copier" type="button" data-copie="#sha" aria-describedby="sha-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button>
 				</div>
-				<div class="onglets-corps" data-corps>
+				<p class="sha" id="sha" data-valeur="4DE978F778E614D460D925956EA27833FBFC0AEF6EC5BCF853A739A110F57E66"><span>4DE978F7</span><span>78E614D4</span><span>60D92595</span><span>6EA27833</span><span>FBFC0AEF</span><span>6EC5BCF8</span><span>53A739A1</span><span>10F57E66</span></p>
+				<p class="sha-texte">L’empreinte SHA-256 est l’identité du fichier : un seul octet modifié, et elle change complètement. Compare-la avant d’installer (majuscules ou minuscules, peu importe).</p>
+				<details class="repli repli-cmd">
+					<summary>Comparer l’empreinte sur ton ordinateur</summary>
+					<div class="cmds">
+						<div class="cmd">
+							<div class="cmd-tete"><p class="cmd-etq" id="cmd-win-etq">Windows (PowerShell)</p><button class="copier" type="button" data-copie="#cmd-win" aria-describedby="cmd-win-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button></div>
+							<pre tabindex="0" aria-labelledby="cmd-win-etq"><code id="cmd-win">Get-FileHash "$env:USERPROFILE\Downloads\docteur-connexion-2.8.0.zip" -Algorithm SHA256</code></pre>
+						</div>
+						<div class="cmd">
+							<div class="cmd-tete"><p class="cmd-etq" id="cmd-mac-etq">Mac (Terminal)</p><button class="copier" type="button" data-copie="#cmd-mac" aria-describedby="cmd-mac-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button></div>
+							<pre tabindex="0" aria-labelledby="cmd-mac-etq"><code id="cmd-mac">shasum -a 256 ~/Downloads/docteur-connexion-2.8.0.zip</code></pre>
+						</div>
+					</div>
+				</details>
+				<details class="repli">
+					<summary>Ce que l’empreinte prouve, et ce qu’elle ne prouve pas</summary>
+					<p>Elle prouve que ton fichier est identique à celui publié ici : rien n’a été abîmé ni modifié pendant le téléchargement. Elle ne prouve pas qui l’a publié : quelqu’un qui modifierait le fichier pourrait aussi modifier cette page. Elle protège donc d’un téléchargement corrompu, pas d’un site piraté.</p>
+				</details>
+			</div>
+		</div>
 
-					<div class="panneau" id="os-windows">
-						<p class="panneau-titre">Windows</p>
+		<div class="bascule bascule-os" data-bascule="os">
+			<div class="bascule-liste" data-liste aria-label="Windows ou Mac">
+				<button type="button" data-onglet="os-windows">Windows</button>
+				<button type="button" data-onglet="os-mac">Mac</button>
+				<span class="bascule-fond" aria-hidden="true"></span>
+			</div>
+			<div class="os-corps" data-corps>
+
+				<div class="panneau" id="os-windows">
+					<p class="panneau-titre">Windows</p>
+					<div class="besoins-bloc">
 						<h3 class="petit-titre">Il te faut</h3>
-						<ul class="besoins" role="list">
+						<ul class="besoins">
 							<li>Windows 10 ou 11</li>
 							<li>Python 3.10 ou plus récent (3.12 conseillé), installé depuis python.org en cochant « Add python.exe to PATH »</li>
 							<li>Une connexion Internet pendant l’installation : l’installateur télécharge les composants Python nécessaires depuis PyPI, le dépôt officiel des paquets Python.</li>
 						</ul>
-						<ol class="etapes" role="list">
-							<li><p><strong>Télécharge le zip</strong> et vérifie son empreinte.</p></li>
-							<li><p><strong>Clic droit sur le zip › Extraire tout…</strong> Lance l’installation depuis le dossier extrait, pas depuis l’aperçu du zip.</p></li>
-							<li>
-								<p><strong>Double-clique sur <code>INSTALLER.bat</code></strong> dans le dossier <code>docteur-connexion</code>. Une fenêtre noire déroule cinq étapes : recherche de Python, préparation d’un environnement isolé, construction de l’appli, installation, raccourcis.</p>
-								<aside class="encadre">
-									<h4>Si Windows affiche un avertissement</h4>
-									<p>Le fichier vient d’Internet et n’est pas signé, alors Windows peut demander confirmation (« Éditeur inconnu » ou « Windows a protégé votre ordinateur »). Si l’empreinte correspond, choisis « Exécuter », ou « Informations complémentaires » puis « Exécuter quand même ».</p>
-								</aside>
-							</li>
-							<li><p><strong>Lance Docteur Connexion</strong> depuis le menu Démarrer ou le bureau. Au premier lancement, indique ton opérateur, ton type de ligne et le débit de ton offre : ils servent de référence et donnent le bon numéro à appeler.</p></li>
-						</ol>
-						<h3 class="petit-titre">Bon à savoir</h3>
-						<ul class="a-savoir" role="list">
-							<li>Pas besoin des droits administrateur, rien n’est ajouté au PATH ; l’appli s’installe dans <code>%LOCALAPPDATA%\Programs\Docteur Connexion</code>.</li>
-							<li>Windows 11 : pour lire le Wi-Fi, autorise la localisation pour les applis de bureau (Paramètres › Confidentialité et sécurité › Localisation). Sans elle, les tests Wi-Fi sont marqués « non testé » au lieu d’être devinés.</li>
-							<li>Mettre à jour : relance <code>INSTALLER.bat</code>, tes données sont gardées.</li>
-							<li>Désinstaller : Paramètres › Applications › Applications installées.</li>
-						</ul>
 					</div>
+					<ol class="etapes">
+						<li><p><strong>Télécharge le zip</strong> et vérifie son empreinte.</p></li>
+						<li><p><strong>Clic droit sur le zip › Extraire tout…</strong> Lance l’installation depuis le dossier extrait, pas depuis l’aperçu du zip.</p></li>
+						<li>
+							<p><strong>Double-clique sur <code>INSTALLER.bat</code></strong> dans le dossier <code>docteur-connexion</code>. Une fenêtre noire déroule cinq étapes : recherche de Python, préparation d’un environnement isolé, construction de l’appli, installation, raccourcis.</p>
+							<aside class="encadre">
+								<h4>Si Windows affiche un avertissement</h4>
+								<p>Le fichier vient d’Internet et n’est pas signé, alors Windows peut demander confirmation (« Éditeur inconnu » ou « Windows a protégé votre ordinateur »). Si l’empreinte correspond, choisis « Exécuter », ou « Informations complémentaires » puis « Exécuter quand même ».</p>
+							</aside>
+						</li>
+						<li><p><strong>Lance Docteur Connexion</strong> depuis le menu Démarrer ou le bureau. Au premier lancement, indique ton opérateur, ton type de ligne et le débit de ton offre : ils servent de référence et donnent le bon numéro à appeler.</p></li>
+					</ol>
+					<h3 class="petit-titre">Bon à savoir</h3>
+					<ul class="a-savoir">
+						<li>Pas besoin des droits administrateur, rien n’est ajouté au PATH ; l’appli s’installe dans <code>%LOCALAPPDATA%\Programs\Docteur Connexion</code>.</li>
+						<li>Windows 11 : pour lire le Wi-Fi, autorise la localisation pour les applis de bureau (Paramètres › Confidentialité et sécurité › Localisation). Sans elle, les tests Wi-Fi sont marqués « non testé » au lieu d’être devinés.</li>
+						<li>Mettre à jour : relance <code>INSTALLER.bat</code>, tes données sont gardées.</li>
+						<li>Désinstaller : Paramètres › Applications › Applications installées.</li>
+					</ul>
+				</div>
 
-					<div class="panneau" id="os-mac">
-						<p class="panneau-titre">Mac</p>
+				<div class="panneau" id="os-mac">
+					<p class="panneau-titre">Mac</p>
+					<div class="besoins-bloc">
 						<h3 class="petit-titre">Il te faut</h3>
-						<ul class="besoins" role="list">
+						<ul class="besoins">
 							<li>macOS 11 (Big Sur) ou plus récent</li>
 							<li>Python 3.10 ou plus récent depuis python.org (3.12 conseillé) : le <code>python3</code> fourni par Apple est trop ancien</li>
 							<li>Une connexion Internet pendant l’installation.</li>
 						</ul>
-						<ol class="etapes" role="list">
-							<li><p><strong>Télécharge le zip</strong> et vérifie son empreinte. Double-clique dessus pour le décompresser (Safari le fait parfois tout seul).</p></li>
-							<li>
-								<p><strong>Double-clique sur <code>INSTALLER-MAC.command</code></strong> dans le dossier <code>docteur-connexion</code>.</p>
-								<aside class="encadre">
-									<h4>Si macOS refuse de l’ouvrir</h4>
-									<p>Fais clic droit › Ouvrir, puis Ouvrir. Sur les versions récentes de macOS, va dans Réglages Système › Confidentialité et sécurité et clique sur « Ouvrir quand même ». Le plus simple reste le Terminal :</p>
-									<div class="cmd">
-										<div class="cmd-tete"><p class="cmd-etq" id="cmd-bash-etq">Terminal</p><button class="copier" type="button" data-copie="#cmd-bash" aria-describedby="cmd-bash-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button></div>
-										<pre tabindex="0" aria-labelledby="cmd-bash-etq"><code id="cmd-bash">bash ~/Downloads/docteur-connexion/INSTALLER-MAC.command</code></pre>
-									</div>
-									<p>(adapte le chemin si le dossier est ailleurs).</p>
-								</aside>
-							</li>
-							<li><p><strong>L’installateur construit <code>Docteur Connexion.app</code></strong> et la range dans Applications (ou <code>~/Applications</code>). Ouvre-la depuis Launchpad, Spotlight ou le Dock.</p></li>
-							<li><p><strong>Au premier lancement</strong>, macOS demande l’accès à la localisation : il sert uniquement à lire le nom du Wi-Fi. Si tu refuses, le diagnostic marche quand même ; l’appli renonce seulement à compter les Wi-Fi voisins plutôt que de compter faux.</p></li>
-						</ol>
-						<h3 class="petit-titre">Bon à savoir</h3>
-						<ul class="a-savoir" role="list">
-							<li>Chaque correction affiche la fenêtre de mot de passe de macOS.</li>
-							<li>Désinstaller : <code>installation/mac/desinstaller.command</code> (tes données sont gardées).</li>
-						</ul>
 					</div>
-
+					<ol class="etapes">
+						<li><p><strong>Télécharge le zip</strong> et vérifie son empreinte. Double-clique dessus pour le décompresser (Safari le fait parfois tout seul).</p></li>
+						<li>
+							<p><strong>Double-clique sur <code>INSTALLER-MAC.command</code></strong> dans le dossier <code>docteur-connexion</code>.</p>
+							<aside class="encadre">
+								<h4>Si macOS refuse de l’ouvrir</h4>
+								<p>Fais clic droit › Ouvrir, puis Ouvrir. Sur les versions récentes de macOS, va dans Réglages Système › Confidentialité et sécurité et clique sur « Ouvrir quand même ». Le plus simple reste le Terminal :</p>
+								<div class="cmd">
+									<div class="cmd-tete"><p class="cmd-etq" id="cmd-bash-etq">Terminal</p><button class="copier" type="button" data-copie="#cmd-bash" aria-describedby="cmd-bash-etq"><svg class="ic ic-copie" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copie"/></svg><svg class="ic coche" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coche"/></svg><span>Copier</span></button></div>
+									<pre tabindex="0" aria-labelledby="cmd-bash-etq"><code id="cmd-bash">bash ~/Downloads/docteur-connexion/INSTALLER-MAC.command</code></pre>
+								</div>
+								<p>(adapte le chemin si le dossier est ailleurs).</p>
+							</aside>
+						</li>
+						<li><p><strong>L’installateur construit <code>Docteur Connexion.app</code></strong> et la range dans Applications (ou <code>~/Applications</code>). Ouvre-la depuis Launchpad, Spotlight ou le Dock.</p></li>
+						<li><p><strong>Au premier lancement</strong>, macOS demande l’accès à la localisation : il sert uniquement à lire le nom du Wi-Fi. Si tu refuses, le diagnostic marche quand même ; l’appli renonce seulement à compter les Wi-Fi voisins plutôt que de compter faux.</p></li>
+					</ol>
+					<h3 class="petit-titre">Bon à savoir</h3>
+					<ul class="a-savoir">
+						<li>Chaque correction affiche la fenêtre de mot de passe de macOS.</li>
+						<li>Désinstaller : <code>installation/mac/desinstaller.command</code> (tes données sont gardées).</li>
+					</ul>
 				</div>
-			</div>
 
-			<div class="autres">
-				<h3 class="petit-titre">Autres appareils</h3>
-				<p><strong>Linux</strong> : pas d’installateur ; les curieux peuvent utiliser la ligne de commande (<code>pip install .</code> puis <code>docteur-connexion</code>), non validée sur un vrai poste.</p>
-				<p><strong>iPhone et Android</strong> : pas encore, une version pour téléphone est en préparation.</p>
 			</div>
+		</div>
+
+		<div class="autres">
+			<p><strong>Linux</strong> : pas d’installateur ; les curieux peuvent utiliser la ligne de commande (<code>pip install .</code> puis <code>docteur-connexion</code>), non validée sur un vrai poste.</p>
+			<p><strong>iPhone et Android</strong> : pas encore, une version pour téléphone est en préparation.</p>
 		</div>
 	</div>
 </section>
 
 <section class="sec" id="donnees" aria-labelledby="t-donnees">
 	<div class="boite">
-		<header class="sec-tete">
-			<p class="sec-num"><span>06</span> — Tes données</p>
-			<h2 id="t-donnees">Tes données restent chez toi</h2>
-		</header>
-		<div class="sec-corps">
-			<dl class="donnees">
-				<div>
-					<dt>Sur ton ordinateur.</dt>
-					<dd>Profil, réglages, historique, journal des corrections et surveillance sont enregistrés localement (Windows : <code>%APPDATA%\DocteurConnexion</code>).</dd>
-				</div>
-				<div>
-					<dt>Rien n’est envoyé à l’équipe.</dt>
-					<dd>Le serveur de l’équipe n’existe pas encore : un signalement reste en file d’attente sur ton ordinateur.</dd>
-				</div>
-				<div>
-					<dt>Les exports sont anonymisés par défaut.</dt>
-					<dd>Quand tu exportes un diagnostic, tes adresses, l’adresse MAC et le nom de ton Wi-Fi sont remplacés par des pseudonymes comme <code>[IPv4 privée R1-H1]</code> ou <code>[Wi-Fi-1]</code>.</dd>
-				</div>
-				<div>
-					<dt>Ce site.</dt>
-					<dd>Aucun cookie, aucun traceur, aucune ressource externe : il fonctionne même hors ligne. Seule ta préférence de thème est gardée, dans ton navigateur.</dd>
-				</div>
-			</dl>
-			<details class="repli repli-large">
-				<summary>Les serveurs contactés pour mesurer</summary>
-				<div class="serveurs">
-					<table role="table" class="tableau tableau-serveurs">
-							<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Service</th><th scope="col" role="columnheader">Adresses</th><th scope="col" role="columnheader">Sert à</th></tr></thead>
-							<tbody role="rowgroup">
-								<tr role="row"><th scope="row" role="rowheader">Cloudflare</th><td role="cell"><code>1.1.1.1</code> <code>speed.cloudflare.com</code> <code>time.cloudflare.com</code></td><td role="cell">joignabilité, DNS public, débit, heure</td></tr>
-								<tr role="row"><th scope="row" role="rowheader">Google</th><td role="cell"><code>8.8.8.8</code> <code>www.google.com</code></td><td role="cell">joignabilité, test de nom, site témoin</td></tr>
-								<tr role="row"><th scope="row" role="rowheader">Quad9</th><td role="cell"><code>9.9.9.9</code></td><td role="cell">joignabilité, DNS public</td></tr>
-								<tr role="row"><th scope="row" role="rowheader">Wikipédia</th><td role="cell"><code>www.wikipedia.org</code></td><td role="cell">site témoin</td></tr>
-								<tr role="row"><th scope="row" role="rowheader">NTP Pool</th><td role="cell"><code>pool.ntp.org</code></td><td role="cell">heure</td></tr>
-							</tbody>
-						</table>
-					<p class="legende">Ainsi que les adresses IPv6 de Cloudflare, Google et Quad9.</p>
-				</div>
-			</details>
-		</div>
+		<h2 id="t-donnees">Tes données restent chez toi</h2>
+		<dl class="donnees">
+			<div>
+				<dt>Sur ton ordinateur</dt>
+				<dd>Profil, réglages, historique, journal des corrections et surveillance sont enregistrés localement (Windows : <code>%APPDATA%\DocteurConnexion</code>).</dd>
+			</div>
+			<div>
+				<dt>Rien n’est envoyé à l’équipe</dt>
+				<dd>Le serveur de l’équipe n’existe pas encore : un signalement reste en file d’attente sur ton ordinateur.</dd>
+			</div>
+			<div>
+				<dt>Les exports sont anonymisés par défaut</dt>
+				<dd>Quand tu exportes un diagnostic, tes adresses, l’adresse MAC et le nom de ton Wi-Fi sont remplacés par des pseudonymes comme <code>[IPv4 privée R1-H1]</code> ou <code>[Wi-Fi-1]</code>.</dd>
+			</div>
+			<div>
+				<dt>Ce site</dt>
+				<dd>Aucun cookie, aucun traceur, aucune ressource externe : il fonctionne même hors ligne. Seule ta préférence de thème est gardée, dans ton navigateur.</dd>
+			</div>
+		</dl>
+		<details class="repli repli-large">
+			<summary>Les serveurs contactés pour mesurer</summary>
+			<div class="serveurs">
+				<table role="table" class="tableau">
+					<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Service</th><th scope="col" role="columnheader">Adresses</th><th scope="col" role="columnheader">Sert à</th></tr></thead>
+					<tbody role="rowgroup">
+						<tr role="row"><th scope="row" role="rowheader">Cloudflare</th><td role="cell"><code>1.1.1.1</code> <code>speed.cloudflare.com</code> <code>time.cloudflare.com</code></td><td role="cell">joignabilité, DNS public, débit, heure</td></tr>
+						<tr role="row"><th scope="row" role="rowheader">Google</th><td role="cell"><code>8.8.8.8</code> <code>www.google.com</code></td><td role="cell">joignabilité, test de nom, site témoin</td></tr>
+						<tr role="row"><th scope="row" role="rowheader">Quad9</th><td role="cell"><code>9.9.9.9</code></td><td role="cell">joignabilité, DNS public</td></tr>
+						<tr role="row"><th scope="row" role="rowheader">Wikipédia</th><td role="cell"><code>www.wikipedia.org</code></td><td role="cell">site témoin</td></tr>
+						<tr role="row"><th scope="row" role="rowheader">NTP Pool</th><td role="cell"><code>pool.ntp.org</code></td><td role="cell">heure</td></tr>
+					</tbody>
+				</table>
+				<p class="legende">Ainsi que les adresses IPv6 de Cloudflare, Google et Quad9.</p>
+			</div>
+		</details>
 	</div>
 </section>
 
 <section class="sec" id="etat" aria-labelledby="t-etat">
 	<div class="boite">
-		<header class="sec-tete">
-			<p class="sec-num"><span>07</span> — État du projet</p>
-			<h2 id="t-etat">Ce qui est prouvé, et ce qui ne l’est pas encore</h2>
-		</header>
-		<div class="sec-corps">
-			<p class="intro">Un outil qui ne conclut que sur des preuves ne pouvait pas se présenter autrement. Voici où en est la version 2.8.0, au 13 décembre 2026.</p>
-			<ul class="registre" role="list">
-				<li><span class="etq etq-verifie">VÉRIFIÉ</span><h3>Tests automatiques</h3><p>583 tests Python (dont 24 tests d’interface), 103 tests du moteur TypeScript et 13 de l’appli TypeScript, tous réussis.</p></li>
-				<li><span class="etq etq-verifie">VÉRIFIÉ</span><h3>Deux moteurs, un même avis</h3><p>Le moteur Python et le moteur TypeScript (celui des futures applis pour téléphone) rendent les mêmes verdicts sur 2 160 cas. Cet accord ne prouve pas qu’ils ont raison : des scénarios indépendants le vérifient.</p></li>
-				<li><span class="etq etq-simule">SIMULÉ</span><h3>Simulateur de pannes</h3><p>101 scénarios, dont 28 contre-exemples, soit 112 étapes : 92 conformes, 11 validées en partie, 6 impossibles à valider faute de capteur, 3 écarts connus et documentés. Par exemple, la correction automatique d’un DNS en panne n’est aujourd’hui jamais proposée ; la décision est en cours.</p></li>
-				<li><span class="etq etq-mac">VALIDÉ SUR MAC</span><h3>Tests sur un vrai Mac</h3><p>Plusieurs séries de tests physiques réussies sur un MacBook Air, avec une box fibre et un partage de connexion iPhone.</p></li>
-				<li><span class="etq etq-avalider">À VALIDER</span><h3>Windows</h3><p>L’installation a abouti sur un PC Windows 11, mais aucun vrai diagnostic n’y a encore été validé physiquement : seul le rejeu d’un export l’a été.</p></li>
-				<li><span class="etq etq-avalider">À VALIDER</span><h3>Les seuils</h3><p>Les seuils des règles (temps de réponse, signal, débit…) sont des valeurs de départ, à calibrer sur des pannes réelles.</p></li>
-				<li><span class="etq etq-avenir">À VENIR</span><h3>Pas encore mesuré</h3><p>Débit montant, gigue, pertes de paquets, stabilité, et le dialogue avec la box.</p></li>
-				<li><span class="etq etq-avenir">À VENIR</span><h3>Téléphones</h3><p>Applis iPhone et Android, comptes et synchronisation chiffrée, mises à jour automatiques.</p></li>
-			</ul>
-		</div>
+		<h2 id="t-etat">Ce qui est prouvé, et ce qui ne l’est pas encore</h2>
+		<p class="intro">Voici où en est la version 2.8.0, au 13 décembre 2026.</p>
+		<ul class="registre">
+			<li><span class="etq etq-verifie">Vérifié</span><div><h3>Tests automatiques</h3><p>583 tests Python (dont 24 tests d’interface), 103 tests du moteur TypeScript et 13 de l’appli TypeScript, tous réussis.</p></div></li>
+			<li><span class="etq etq-verifie">Vérifié</span><div><h3>Deux moteurs, un même avis</h3><p>Le moteur Python et le moteur TypeScript (celui des futures applis pour téléphone) rendent les mêmes verdicts sur 2 160 cas. Cet accord ne prouve pas qu’ils ont raison : des scénarios indépendants le vérifient.</p></div></li>
+			<li><span class="etq etq-simule">Simulé</span><div><h3>Simulateur de pannes</h3><p>101 scénarios, dont 28 contre-exemples, soit 112 étapes : 92 conformes, 11 validées en partie, 6 impossibles à valider faute de capteur, 3 écarts connus et documentés. Par exemple, la correction automatique d’un DNS en panne n’est aujourd’hui jamais proposée ; la décision est en cours.</p></div></li>
+			<li><span class="etq etq-mac">Validé sur Mac</span><div><h3>Tests sur un vrai Mac</h3><p>Plusieurs séries de tests physiques réussies sur un MacBook Air, avec une box fibre et un partage de connexion iPhone.</p></div></li>
+			<li><span class="etq etq-avalider">À valider</span><div><h3>Windows</h3><p>L’installation a abouti sur un PC Windows 11, mais aucun vrai diagnostic n’y a encore été validé physiquement : seul le rejeu d’un export l’a été.</p></div></li>
+			<li><span class="etq etq-avalider">À valider</span><div><h3>Les seuils</h3><p>Les seuils des règles (temps de réponse, signal, débit…) sont des valeurs de départ, à calibrer sur des pannes réelles.</p></div></li>
+			<li><span class="etq etq-avenir">À venir</span><div><h3>Pas encore mesuré</h3><p>Débit montant, gigue, pertes de paquets, stabilité, et le dialogue avec la box.</p></div></li>
+			<li><span class="etq etq-avenir">À venir</span><div><h3>Téléphones</h3><p>Applis iPhone et Android, comptes et synchronisation chiffrée, mises à jour automatiques.</p></div></li>
+		</ul>
 	</div>
 </section>
 
@@ -643,8 +570,8 @@
 	<div class="boite pied-in">
 		<p class="marque"><img src="assets/images/icone-192.png" width="28" height="28" alt="">Docteur Connexion</p>
 		<p class="pied-dl"><a href="telechargement/docteur-connexion-2.8.0.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dl"/></svg>Télécharger le zip (7,2 Mo)</a></p>
-		<p class="mono pied-version">version 2.8.0 · règles 1.10.0 · préversion du 13 décembre 2026</p>
-		<p class="mono pied-sha">SHA-256 4DE978F7…10F57E66</p>
+		<p class="pied-version">Version 2.8.0, règles 1.10.0, préversion du 13 décembre 2026.</p>
+		<p class="pied-sha">SHA-256 <span class="mono">4DE978F7…10F57E66</span></p>
 	</div>
 </footer>
 
